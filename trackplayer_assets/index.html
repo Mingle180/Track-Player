@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Player</title>
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<script src="/assets/leaflet/leaflet.js"></script>
+<script>
+(function(){
+  var d = document.documentElement;
+  d.dataset.theme = localStorage.getItem('tp-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  d.dataset.font = localStorage.getItem('tp-font') || 'default';
+  if (localStorage.getItem('tp-map-dim') === '1') d.dataset.mapDim = '1';
+})();
+</script>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/workspace.css">
+</head>
+<body>
+<div id="app">
+  <header class="page-hd">
+    <button id="menu-btn" class="ghost icon" aria-label="打开侧栏" aria-controls="side" aria-expanded="false"></button>
+    <img src="/assets/logo.svg" alt="" width="30" height="30">
+    <h1 id="page-title">Track Player</h1>
+    <span id="page-sub" class="sr-only">轨迹播放</span>
+    <nav id="sec-look">
+      <button class="ghost" id="open-library" data-spy="sec-lib" aria-haspopup="dialog">轨迹库</button>
+      <button class="ghost" id="preferences" aria-haspopup="dialog">设置</button>
+    </nav>
+  </header>
+  <main id="page">
+    <div class="workspace">
+      <aside id="side" aria-label="设备与轨迹设置">
+        <section id="device-card">
+          <h2><span data-icon="phone"></span>设备
+            <button id="refresh" class="icon ghost" aria-label="刷新设备" data-tip="刷新设备"></button>
+          </h2>
+          <div id="dev-sk"><div class="sk"></div></div>
+          <select id="device" aria-label="选择设备"></select>
+          <div id="devhint"></div>
+          <button id="connect-options" class="ghost" aria-haspopup="dialog">连接选项</button>
+        </section>
+        <div id="callout-root"></div>
+        <div id="draft-banner" hidden>
+          <button id="recover" class="ghost"></button><button id="discard" class="ghost icon" aria-label="放弃草稿"></button>
+        </div>
+        <section id="source-control">
+          <h2><span data-icon="route"></span>轨迹<button class="ghost" id="clip-open" disabled>裁剪区间</button></h2>
+          <button id="choose-track" aria-haspopup="dialog">
+            <span id="upload-name">选择轨迹</span><span id="source-action">导入</span>
+          </button>
+          <div id="upload-meta" hidden></div>
+          <button id="recent" class="ghost" hidden></button>
+          <div id="summary">支持 GPX、KML 和 GeoJSON</div>
+        </section>
+        <div id="editor">
+    <details class="block" id="clip-panel" hidden>
+      <summary>裁剪区间</summary>
+      <form class="clip-fields" id="clip-form" novalidate>
+        <label for="clip-start">起点（m）</label><input id="clip-start" type="number" min="0" step="any" value="0">
+        <button type="button" id="clip-pick-start">地图选起点</button>
+        <label for="clip-end">终点（m）</label><input id="clip-end" type="number" min="0" step="any" placeholder="范围终点">
+        <button type="button" id="clip-pick-end">地图选终点</button>
+        <button id="clip-preview">预览区间</button>
+        <button type="button" id="clip-play" disabled>播放区间</button>
+        <button type="button" id="clip-save" disabled>另存为新轨迹</button>
+      </form>
+      <div id="clip-note" role="status"></div><div id="clip-details"></div>
+    </details>
+
+
+          <section id="setup">
+            <h2><span data-icon="settings"></span>播放设置</h2>
+      <div class="prop"><span class="k"><label for="preset">速度</label></span>
+        <span id="uniform-speed"><select id="preset" aria-label="速度"></select>
+          <span id="custom-speed" hidden>
+          <span class="seg" role="group" aria-label="速度模式">
+            <button type="button" id="seg-speed" aria-pressed="true">定速</button>
+            <button type="button" id="seg-scale" aria-pressed="false">倍速</button>
+          </span>
+          <input type="number" id="speed" step="0.1" min="0.1" aria-label="定速（米每秒）"><span class="unit" id="speed-unit">m/s</span>
+          <input type="number" id="scale" step="0.1" min="0.1" aria-label="倍速" hidden><span class="unit" id="scale-unit" hidden>×</span>
+          </span>
+        </span>
+        <button class="ghost" id="script-speed" hidden>改用统一速度</button>
+      </div>
+
+            <div id="validation" role="alert" hidden></div>
+          </section>
+    <section class="block" id="sec-script">
+      <div class="script-head">
+        <button id="script-toggle" data-spy="sec-script" aria-controls="script-bd" aria-expanded="false" class="ghost">分段与停留</button>
+        <input type="checkbox" class="switch" id="script-on" role="switch" aria-labelledby="script-toggle">
+      </div>
+      <div id="script-bd" hidden>
+        <div id="script-body">
+          <div class="script-bar">
+            <button id="add-leg" aria-haspopup="menu">添加分段</button>
+            <span id="script-total"></span>
+          </div>
+          <div hidden>
+            <button id="leg-move">移动一段</button><button id="leg-stay">添加停留</button>
+            <button id="leg-pick">在地图选点</button><button id="leg-end">移动到终点</button>
+          </div>
+          <div id="legs"></div>
+          <div id="segment-preview" hidden></div>
+          <div id="script-hint"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <button class="toggle-hd" id="adv-toggle" aria-expanded="false" aria-controls="adv-bd">
+        <span class="caret" data-icon="right"></span> 高级参数
+      </button>
+      <div class="toggle-bd" id="adv-bd" hidden>
+      <div class="prop"><span class="k"><label for="repeat">循环</label></span>
+        <span class="v"><input type="number" id="repeat" min="1" step="1" value="1"><span class="unit">遍</span></span></div>
+
+      <div class="prop"><span class="k">坐标系</span>
+        <span class="v"><input type="checkbox" class="switch" id="gcj" role="switch">
+          <label for="gcj" data-tip="高德/腾讯导出的轨迹需勾选，否则会双重偏移约 500 m。">源是 GCJ-02（高德/腾讯）</label></span></div>
+        <div class="prop"><span class="k"><label for="duration">时长</label></span>
+          <span class="v"><input type="number" id="duration" min="1" step="1" placeholder="空 = 手动停止">
+          <span class="unit">秒</span></span></div>
+      </div>
+    </section>
+
+
+        </div>
+    <section class="block" id="sec-log">
+      <button class="toggle-hd" id="log-toggle" aria-expanded="false" aria-controls="log-bd">
+        <span class="caret" data-icon="right"></span> 运行日志
+      </button>
+      <div class="toggle-bd" id="log-bd" hidden>
+        <div class="block-hd"><span class="sp"></span>
+          <button class="icon ghost" id="log-copy" aria-label="复制日志" title="复制日志"></button>
+          <button class="ghost" id="log-clear" aria-label="清空日志" title="清空日志">清空</button>
+          <input type="checkbox" class="switch" id="log-scroll" role="switch" checked aria-label="自动滚动">
+          <label class="lg-lb" for="log-scroll">自动滚动</label>
+        </div>
+        <div id="log" role="log" aria-live="off" aria-label="运行日志"></div>
+      </div>
+    </section>
+
+
+      </aside>
+    <section class="block" id="sec-map">
+      <div id="map-wrap">
+        <div id="map" aria-label="轨迹地图"></div>
+        <div class="layers tp-pop">
+        <div class="layer-buttons"><span data-icon="layers"></span>
+          <select id="tile-provider" aria-label="底图"><option value="global">全球底图</option><option value="amap">高德底图</option><option value="satellite">全球卫星混合图</option></select>
+          <button class="ghost" id="tile-mode" aria-pressed="false">离线预览</button>
+          <button class="ghost" id="tile-retry">重试底图</button></div>
+      <div id="tile-notice" role="status" hidden></div>
+      <details id="satellite-settings" hidden><summary id="satellite-title">卫星设置</summary>
+        <form id="satellite-form" novalidate method="post" aria-labelledby="satellite-title">
+          <label for="satellite-key">MapTiler API Key</label>
+          <input id="satellite-key" type="password" autocomplete="off" spellcheck="false" required>
+          <button type="submit">保存</button><button id="satellite-remove" type="button" hidden>移除密钥</button>
+          <a href="https://docs.maptiler.com/guides/developer/credentials/api-key/" target="_blank" rel="noopener">获取密钥</a>
+        </form>
+      </details>
+
+        </div>
+        <div id="drawhint" hidden></div>
+        <div id="map-toolbar" class="tp-pop">
+          <button id="fit" title="查看全程" disabled>全程</button>
+          <button id="draw" aria-label="画轨迹" title="画轨迹">绘制</button>
+          <button id="undo" aria-label="撤销点" title="撤销点" disabled>撤销</button>
+          <button id="dclear" aria-label="清空绘制" title="清空绘制" disabled>清空</button>
+          <button id="duse" disabled>用绘制轨迹</button>
+        </div>
+        <div id="draw-badge" hidden></div>
+        <div id="map-empty">
+          <div class="ec">
+            <span data-icon="route"></span><strong>选择一条轨迹开始预览</strong>
+            <span>无需连接设备即可编辑</span>
+            <div class="ea">
+              <button class="primary" id="empty-upload">选择轨迹</button>
+              <button id="empty-draw">地图绘制</button>
+            </div>
+          </div>
+        </div>
+        <div id="map-loading" hidden><span class="sp"></span>正在生成轨迹…</div>
+        <a id="satellite-credit" href="https://www.maptiler.com/" target="_blank" rel="noopener" hidden><img alt="MapTiler" height="22"></a>
+      </div>
+
+      </section>
+    </div>
+  </main>
+  <footer id="sec-play" aria-label="播放控制">
+    <div class="transport">
+    <div class="actions">
+      <button class="primary" id="play" aria-keyshortcuts="Alt+P">播放</button>
+      <button class="primary" id="pause" hidden aria-keyshortcuts="Alt+P" disabled>暂停</button>
+      <button class="danger" id="stop" aria-keyshortcuts="Alt+S Alt+R" hidden>停止模拟</button>
+      <button class="danger" id="clear" aria-keyshortcuts="Alt+R">清除模拟</button>
+    </div>
+
+    </div>
+    <div class="timeline">
+      <div class="progress-row">
+        <span class="chip" id="chip" aria-live="polite"><span id="status">空闲</span></span>
+        <span id="now">尚未选择轨迹</span>
+        <span id="progress-label"></span>
+      </div>
+      <div id="progress" role="progressbar" aria-label="轨迹进度"><div id="progress-bar"></div></div>
+      <p id="clear-status" role="status" hidden></p>
+    </div>
+    <div class="readout"><span>已行驶</span><strong id="distance">—</strong></div>
+    <div class="readout"><span>速度</span><strong id="rate">—</strong></div>
+    <div class="readout coordinate"><span>坐标 · WGS-84</span><strong id="coord">—</strong></div>
+  </footer>
+    <dialog id="track-dialog" aria-labelledby="track-dialog-title">
+      <div class="dialog-hd">
+        <h2 id="track-dialog-title">选择轨迹</h2>
+        <button class="ghost" id="track-dialog-close">关闭</button>
+      </div>
+      <label class="file-block" id="file-block">
+        <span><span class="t">上传文件</span><span class="s">GPX / KML / GeoJSON · 可拖放</span></span>
+        <input type="file" id="file" accept=".gpx,.kml,.geojson,.json" aria-label="上传轨迹文件">
+      </label>
+      <section id="sec-lib">
+        <div class="dialog-hd library-hd"><h3>轨迹库</h3>
+          <button class="ghost" id="lib-refresh">刷新</button>
+          <button id="lib-update" hidden>更新当前条目</button>
+          <button id="lib-save">保存当前轨迹</button>
+        </div>
+        <div class="filter"><input type="search" id="lib-search" placeholder="搜索轨迹名称" aria-label="搜索轨迹名称">
+          <select id="lib-sort" aria-label="轨迹排序">
+            <option value="recent">最近使用</option><option value="created">最新保存</option><option value="name">按名称</option>
+            <option value="distance">距离从长到短</option>
+          </select>
+        </div>
+        <div id="manage">
+          <button id="multi" class="ghost">多选</button>
+          <button id="select-all" class="ghost" hidden>全选</button>
+          <button id="bulk-delete" class="danger" hidden>删除</button>
+        </div>
+        <div id="track-feedback" role="status"></div>
+        <div id="lib-list"></div>
+      </section>
+    </dialog>
+
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="dialog-hd"><h2 id="settings-title">设置</h2><button id="settings-close" class="ghost icon" aria-label="关闭"></button></div>
+    <div class="settings-grid">
+      <nav id="categories" aria-label="设置分类">
+        <button data-pane="general" class="ghost">通用</button>
+        <button data-pane="maps" class="ghost">地图</button>
+        <button data-pane="connections" class="ghost">设备</button>
+      </nav>
+      <div>
+        <section id="general">
+          <label>语言<select id="language" aria-label="语言"><option value="en">English</option><option value="zh-CN">简体中文</option></select></label>
+          <label>主题<select id="theme-btn" aria-label="主题"><option value="light">浅色</option><option value="dark">深色</option></select></label>
+          <label>字体<select id="font-btn" aria-label="字体"><option value="default">系统默认</option><option value="serif">衬线</option><option value="mono">等宽</option></select></label>
+          <label>自动保存草稿<input type="checkbox" class="switch" role="switch" id="autosave" checked></label>
+          <p>草稿仅存于此浏览器，包含轨迹位置。</p>
+          <button class="ghost" id="forget-draft" hidden>放弃草稿</button>
+          <small>Track Player · 0.12.0</small>
+        </section>
+        <section id="maps" hidden>
+          <label>自动跟随当前位置<input type="checkbox" class="switch" id="follow" role="switch" checked></label>
+          <label>深色主题下保留亮色底图<input type="checkbox" class="switch" id="map-dim" role="switch"></label>
+          <p>在线地图会向底图提供商请求当前视野的瓦片。离线预览使用本地网格。</p>
+        </section>
+        <section id="connections" hidden>
+          <label>自动发现<select id="discovery" aria-label="自动发现"><option value="15">每 15 秒</option><option value="30">每 30 秒</option><option value="0">手动</option></select></label>
+          <div class="ud"><b id="dev-name"></b><code id="dev-udid" hidden></code>
+            <button class="ghost" id="udid-copy" aria-label="复制 UDID">复制 ID</button></div>
+          <button id="wifi-enable" hidden>启用 Wi-Fi 连接</button>
+          <h3>通过 IP 连接</h3>
+          <form id="wifi-form" novalidate>
+            <input id="wifi-host" aria-label="设备 IP 地址" placeholder="设备 IP 地址" autocomplete="off" spellcheck="false" required>
+            <button id="wifi-connect">连接</button>
+          </form>
+          <p id="wifi-status" role="status" hidden></p>
+          <details id="device-help"><summary>连接帮助</summary>
+            <ol><li>安装 iTunes 并启动 Apple 移动设备服务。</li><li>解锁 iPhone，通过 USB 连接并信任电脑。</li><li>在隐私与安全性中打开开发者模式，重启后刷新设备。</li></ol>
+          </details>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="question">
+    <h2 id="question"></h2><p id="consequence"></p>
+    <form method="dialog"><button value="no" autofocus>取消</button><button id="confirm-action" value="yes"></button></form>
+  </dialog>
+  <div class="sr-only" id="sr-status" aria-live="polite"></div>
+</div>
+<div id="toast-root"></div>
+<div id="scrim"></div>
+<script src="/assets/locale.js"></script>
+<script src="/assets/map.js"></script>
+<script src="/assets/clip.js"></script>
+<script src="/assets/wifi.js"></script>
+<script src="/assets/workspace.js"></script>
+<script src="/assets/controls.js"></script>
+<script src="/assets/draft.js"></script>
+<script src="/assets/library.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

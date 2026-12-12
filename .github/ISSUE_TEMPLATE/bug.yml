@@ -1,0 +1,27 @@
+name: Bug report / 问题反馈
+description: Report reproducible behavior / 提交可复现的问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use public examples. Remove device IDs, credentials, IPs and personal locations.
+        请用公开示例，移除设备标识、凭据、IP 和私人位置。安全问题请先阅读 SECURITY.md。
+  - type: input
+    id: versions
+    attributes:
+      label: Track Player, Windows, Python and iOS versions / 各项版本
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Interface, connection and steps / 使用入口、连接方式与步骤
+      description: Include the example filename and relevant settings. 请注明示例文件名和相关参数。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results / 预期和实际结果
+    validations:
+      required: true

@@ -1,0 +1,1286 @@
+{
+  "ui.settings": {
+    "en": "Settings",
+    "zh-CN": "设置"
+  },
+  "ui.track.playback": {
+    "en": "Track playback",
+    "zh-CN": "轨迹播放"
+  },
+  "ui.library": {
+    "en": "Library",
+    "zh-CN": "轨迹库"
+  },
+  "ui.device": {
+    "en": "Device",
+    "zh-CN": "设备"
+  },
+  "ui.connection.options": {
+    "en": "Connection options",
+    "zh-CN": "连接选项"
+  },
+  "ui.track": {
+    "en": "Track",
+    "zh-CN": "轨迹"
+  },
+  "ui.trim": {
+    "en": "Trim",
+    "zh-CN": "裁剪区间"
+  },
+  "ui.choose.track": {
+    "en": "Choose track",
+    "zh-CN": "选择轨迹"
+  },
+  "ui.import": {
+    "en": "Import",
+    "zh-CN": "导入"
+  },
+  "ui.start.m": {
+    "en": "Start (m)",
+    "zh-CN": "起点（m）"
+  },
+  "ui.pick.start": {
+    "en": "Pick start",
+    "zh-CN": "地图选起点"
+  },
+  "ui.end.m": {
+    "en": "End (m)",
+    "zh-CN": "终点（m）"
+  },
+  "ui.pick.end": {
+    "en": "Pick end",
+    "zh-CN": "地图选终点"
+  },
+  "ui.preview": {
+    "en": "Preview",
+    "zh-CN": "预览区间"
+  },
+  "ui.play.range": {
+    "en": "Play range",
+    "zh-CN": "播放区间"
+  },
+  "ui.save.as.new": {
+    "en": "Save as new",
+    "zh-CN": "另存为新轨迹"
+  },
+  "ui.playback": {
+    "en": "Playback",
+    "zh-CN": "播放设置"
+  },
+  "ui.speed": {
+    "en": "Speed",
+    "zh-CN": "速度"
+  },
+  "ui.fixed": {
+    "en": "Fixed",
+    "zh-CN": "定速"
+  },
+  "ui.rate": {
+    "en": "Rate",
+    "zh-CN": "倍速"
+  },
+  "ui.use.one.speed": {
+    "en": "Use one speed",
+    "zh-CN": "改用统一速度"
+  },
+  "ui.segments.stops": {
+    "en": "Segments & stops",
+    "zh-CN": "分段与停留"
+  },
+  "ui.add.segment": {
+    "en": "Add segment",
+    "zh-CN": "添加分段"
+  },
+  "ui.move.a.distance": {
+    "en": "Move a distance",
+    "zh-CN": "移动一段"
+  },
+  "ui.add.a.stop": {
+    "en": "Add a stop",
+    "zh-CN": "添加停留"
+  },
+  "ui.pick.on.map": {
+    "en": "Pick on map",
+    "zh-CN": "在地图选点"
+  },
+  "ui.move.to.end": {
+    "en": "Move to end",
+    "zh-CN": "移动到终点"
+  },
+  "ui.advanced": {
+    "en": "Advanced",
+    "zh-CN": "高级参数"
+  },
+  "ui.repeat": {
+    "en": "Repeat",
+    "zh-CN": "循环"
+  },
+  "ui.times": {
+    "en": "times",
+    "zh-CN": "遍"
+  },
+  "ui.source": {
+    "en": "Source",
+    "zh-CN": "坐标系"
+  },
+  "ui.gcj.02.amap.tencent": {
+    "en": "GCJ-02 (AMap / Tencent)",
+    "zh-CN": "源是 GCJ-02（高德/腾讯）"
+  },
+  "ui.time.limit": {
+    "en": "Time limit",
+    "zh-CN": "时长"
+  },
+  "ui.activity.log": {
+    "en": "Activity log",
+    "zh-CN": "运行日志"
+  },
+  "ui.clear": {
+    "en": "Clear",
+    "zh-CN": "清空"
+  },
+  "ui.auto.scroll": {
+    "en": "Auto-scroll",
+    "zh-CN": "自动滚动"
+  },
+  "ui.street.map": {
+    "en": "Street map",
+    "zh-CN": "全球底图"
+  },
+  "ui.amap": {
+    "en": "AMap",
+    "zh-CN": "高德底图"
+  },
+  "ui.satellite": {
+    "en": "Satellite",
+    "zh-CN": "全球卫星混合图"
+  },
+  "ui.offline": {
+    "en": "Offline",
+    "zh-CN": "离线预览"
+  },
+  "ui.retry": {
+    "en": "Retry",
+    "zh-CN": "重试底图"
+  },
+  "ui.satellite.settings": {
+    "en": "Satellite settings",
+    "zh-CN": "卫星设置"
+  },
+  "ui.save": {
+    "en": "Save",
+    "zh-CN": "保存"
+  },
+  "ui.remove.key": {
+    "en": "Remove key",
+    "zh-CN": "移除密钥"
+  },
+  "ui.get.a.key": {
+    "en": "Get a key",
+    "zh-CN": "获取密钥"
+  },
+  "ui.fit": {
+    "en": "Fit",
+    "zh-CN": "全程"
+  },
+  "ui.draw": {
+    "en": "Draw",
+    "zh-CN": "绘制"
+  },
+  "ui.undo": {
+    "en": "Undo",
+    "zh-CN": "撤销"
+  },
+  "ui.use.sketch": {
+    "en": "Use sketch",
+    "zh-CN": "用绘制轨迹"
+  },
+  "ui.preview.a.track": {
+    "en": "Preview a track",
+    "zh-CN": "选择一条轨迹开始预览"
+  },
+  "ui.edit.a.route.without.connecting": {
+    "en": "Edit a route without connecting a device.",
+    "zh-CN": "无需连接设备即可编辑"
+  },
+  "ui.draw.on.map": {
+    "en": "Draw on map",
+    "zh-CN": "地图绘制"
+  },
+  "ui.preparing.track": {
+    "en": "Preparing track…",
+    "zh-CN": "正在生成轨迹…"
+  },
+  "ui.play": {
+    "en": "Play",
+    "zh-CN": "播放"
+  },
+  "ui.pause": {
+    "en": "Pause",
+    "zh-CN": "暂停"
+  },
+  "ui.stop": {
+    "en": "Stop",
+    "zh-CN": "停止模拟"
+  },
+  "ui.clear.simulation": {
+    "en": "Clear simulation",
+    "zh-CN": "清除模拟"
+  },
+  "ui.idle": {
+    "en": "Idle",
+    "zh-CN": "空闲"
+  },
+  "ui.no.track.selected": {
+    "en": "No track selected",
+    "zh-CN": "尚未选择轨迹"
+  },
+  "ui.distance": {
+    "en": "Distance",
+    "zh-CN": "已行驶"
+  },
+  "ui.wgs.84": {
+    "en": "WGS-84",
+    "zh-CN": "坐标 · WGS-84"
+  },
+  "ui.close": {
+    "en": "Close",
+    "zh-CN": "关闭"
+  },
+  "ui.import.a.file": {
+    "en": "Import a file",
+    "zh-CN": "上传文件"
+  },
+  "ui.drop.a.gpx.kml.or": {
+    "en": "Drop a GPX, KML or GeoJSON file here",
+    "zh-CN": "GPX / KML / GeoJSON · 可拖放"
+  },
+  "ui.refresh": {
+    "en": "Refresh",
+    "zh-CN": "刷新"
+  },
+  "ui.update.track": {
+    "en": "Update track",
+    "zh-CN": "更新当前条目"
+  },
+  "ui.save.track": {
+    "en": "Save track",
+    "zh-CN": "保存当前轨迹"
+  },
+  "ui.recent": {
+    "en": "Recent",
+    "zh-CN": "最近使用"
+  },
+  "ui.newest.first": {
+    "en": "Newest first",
+    "zh-CN": "最新保存"
+  },
+  "ui.name": {
+    "en": "Name",
+    "zh-CN": "按名称"
+  },
+  "ui.longest.first": {
+    "en": "Longest first",
+    "zh-CN": "距离从长到短"
+  },
+  "ui.select": {
+    "en": "Select",
+    "zh-CN": "多选"
+  },
+  "ui.select.all": {
+    "en": "Select all",
+    "zh-CN": "全选"
+  },
+  "ui.delete": {
+    "en": "Delete",
+    "zh-CN": "删除"
+  },
+  "ui.general": {
+    "en": "General",
+    "zh-CN": "通用"
+  },
+  "ui.map": {
+    "en": "Map",
+    "zh-CN": "地图"
+  },
+  "ui.language": {
+    "en": "Language",
+    "zh-CN": "语言"
+  },
+  "ui.theme": {
+    "en": "Theme",
+    "zh-CN": "主题"
+  },
+  "ui.light": {
+    "en": "Light",
+    "zh-CN": "浅色"
+  },
+  "ui.dark": {
+    "en": "Dark",
+    "zh-CN": "深色"
+  },
+  "ui.font": {
+    "en": "Font",
+    "zh-CN": "字体"
+  },
+  "ui.system": {
+    "en": "System",
+    "zh-CN": "系统默认"
+  },
+  "ui.serif": {
+    "en": "Serif",
+    "zh-CN": "衬线"
+  },
+  "ui.monospace": {
+    "en": "Monospace",
+    "zh-CN": "等宽"
+  },
+  "ui.autosave.draft": {
+    "en": "Autosave draft",
+    "zh-CN": "自动保存草稿"
+  },
+  "ui.drafts.include.location.data.and": {
+    "en": "Drafts include location data and stay in this browser.",
+    "zh-CN": "草稿仅存于此浏览器，包含轨迹位置。"
+  },
+  "ui.discard.draft": {
+    "en": "Discard draft",
+    "zh-CN": "放弃草稿"
+  },
+  "ui.follow.current.position": {
+    "en": "Follow current position",
+    "zh-CN": "自动跟随当前位置"
+  },
+  "ui.keep.the.map.light.in": {
+    "en": "Keep the map light in dark mode",
+    "zh-CN": "深色主题下保留亮色底图"
+  },
+  "ui.online.maps.request.tiles.for": {
+    "en": "Online maps request tiles for the visible area. Offline mode uses a local grid.",
+    "zh-CN": "在线地图会向底图提供商请求当前视野的瓦片。离线预览使用本地网格。"
+  },
+  "ui.discovery": {
+    "en": "Discovery",
+    "zh-CN": "自动发现"
+  },
+  "ui.every.15.s": {
+    "en": "Every 15 s",
+    "zh-CN": "每 15 秒"
+  },
+  "ui.every.30.s": {
+    "en": "Every 30 s",
+    "zh-CN": "每 30 秒"
+  },
+  "ui.manual": {
+    "en": "Manual",
+    "zh-CN": "手动"
+  },
+  "ui.copy.id": {
+    "en": "Copy ID",
+    "zh-CN": "复制 ID"
+  },
+  "ui.enable.wi.fi": {
+    "en": "Enable Wi-Fi",
+    "zh-CN": "启用 Wi-Fi 连接"
+  },
+  "ui.connect.by.ip": {
+    "en": "Connect by IP",
+    "zh-CN": "通过 IP 连接"
+  },
+  "ui.connect": {
+    "en": "Connect",
+    "zh-CN": "连接"
+  },
+  "ui.connection.help": {
+    "en": "Connection help",
+    "zh-CN": "连接帮助"
+  },
+  "ui.install.itunes.and.start.apple": {
+    "en": "Install iTunes and start Apple Mobile Device Service.",
+    "zh-CN": "安装 iTunes 并启动 Apple 移动设备服务。"
+  },
+  "ui.unlock.your.iphone.connect.via": {
+    "en": "Unlock your iPhone, connect via USB and trust this computer.",
+    "zh-CN": "解锁 iPhone，通过 USB 连接并信任电脑。"
+  },
+  "ui.enable.developer.mode.under.privacy": {
+    "en": "Enable Developer Mode under Privacy & Security. Restart, then refresh devices.",
+    "zh-CN": "在隐私与安全性中打开开发者模式，重启后刷新设备。"
+  },
+  "ui.cancel": {
+    "en": "Cancel",
+    "zh-CN": "取消"
+  },
+  "ui.device.and.track.settings": {
+    "en": "Device and track settings",
+    "zh-CN": "设备与轨迹设置"
+  },
+  "ui.refresh.devices": {
+    "en": "Refresh devices",
+    "zh-CN": "刷新设备"
+  },
+  "ui.choose.device": {
+    "en": "Choose device",
+    "zh-CN": "选择设备"
+  },
+  "ui.end.of.track": {
+    "en": "End of track",
+    "zh-CN": "范围终点"
+  },
+  "ui.speed.mode": {
+    "en": "Speed mode",
+    "zh-CN": "速度模式"
+  },
+  "ui.speed.in.meters.per.second": {
+    "en": "Speed in meters per second",
+    "zh-CN": "定速（米每秒）"
+  },
+  "ui.enable.for.coordinates.exported.from": {
+    "en": "Enable for coordinates exported from AMap or Tencent.",
+    "zh-CN": "高德/腾讯导出的轨迹需勾选，否则会双重偏移约 500 m。"
+  },
+  "ui.no.limit": {
+    "en": "No limit",
+    "zh-CN": "空 = 手动停止"
+  },
+  "ui.copy.log": {
+    "en": "Copy log",
+    "zh-CN": "复制日志"
+  },
+  "ui.clear.log": {
+    "en": "Clear log",
+    "zh-CN": "清空日志"
+  },
+  "ui.track.map": {
+    "en": "Track map",
+    "zh-CN": "轨迹地图"
+  },
+  "ui.map.style": {
+    "en": "Map style",
+    "zh-CN": "底图"
+  },
+  "ui.fit.track": {
+    "en": "Fit track",
+    "zh-CN": "查看全程"
+  },
+  "ui.draw.a.track": {
+    "en": "Draw a track",
+    "zh-CN": "画轨迹"
+  },
+  "ui.undo.point": {
+    "en": "Undo point",
+    "zh-CN": "撤销点"
+  },
+  "ui.clear.sketch": {
+    "en": "Clear sketch",
+    "zh-CN": "清空绘制"
+  },
+  "ui.playback.controls": {
+    "en": "Playback controls",
+    "zh-CN": "播放控制"
+  },
+  "ui.track.progress": {
+    "en": "Track progress",
+    "zh-CN": "轨迹进度"
+  },
+  "ui.upload.track": {
+    "en": "Upload track",
+    "zh-CN": "上传轨迹文件"
+  },
+  "ui.search.tracks": {
+    "en": "Search tracks",
+    "zh-CN": "搜索轨迹名称"
+  },
+  "ui.sort.tracks": {
+    "en": "Sort tracks",
+    "zh-CN": "轨迹排序"
+  },
+  "ui.settings.categories": {
+    "en": "Settings categories",
+    "zh-CN": "设置分类"
+  },
+  "ui.copy.udid": {
+    "en": "Copy UDID",
+    "zh-CN": "复制 UDID"
+  },
+  "ui.device.ip.address": {
+    "en": "Device IP address",
+    "zh-CN": "设备 IP 地址"
+  },
+  "ui.choose.a.gpx.kml.geojson": {
+    "en": "Choose a GPX, KML, GeoJSON or JSON file.",
+    "zh-CN": "文件不支持：仅 .gpx / .kml / .geojson / .json。"
+  },
+  "ui.this.file.is.empty.choose": {
+    "en": "This file is empty. Choose another file.",
+    "zh-CN": "文件为空，请重新选择。"
+  },
+  "ui.check.the.file.format.and": {
+    "en": "Check the file format and coordinates. A track needs at least two points.",
+    "zh-CN": "文件无法解析。请检查格式、坐标和轨迹点数量（至少两个点）。"
+  },
+  "ui.another.tab.changed.the.track": {
+    "en": "Another tab changed the track. Reopen it before continuing.",
+    "zh-CN": "其他页面已更换轨迹。请重新选择后再操作。"
+  },
+  "ui.enter.a.positive.whole.number": {
+    "en": "Enter a positive whole number of repeats within the limit.",
+    "zh-CN": "循环次数过大或不是正整数。"
+  },
+  "ui.speed.rate.and.time.limit": {
+    "en": "Speed, rate and time limit must be positive, finite numbers.",
+    "zh-CN": "速度、倍速和时长必须是有效的正数。"
+  },
+  "ui.over.one.million.samples.increase": {
+    "en": "Over one million samples. Increase speed, shorten the range or reduce repeats.",
+    "zh-CN": "采样超过 100 万点。请提高速度、减少循环次数或缩短区间。"
+  },
+  "ui.check.timestamps.or.reduce.repeats": {
+    "en": "Check timestamps or reduce repeats. You can also use fixed speed.",
+    "zh-CN": "时间戳不一致或时长过长，请改用定速或减少循环次数。"
+  },
+  "ui.rate.requires.timestamps.on.every": {
+    "en": "Rate requires timestamps on every point. Use fixed speed instead.",
+    "zh-CN": "倍速播放需要完整的时间戳，请改用定速。"
+  },
+  "ui.all.points.overlap.choose.another": {
+    "en": "All points overlap. Choose another track.",
+    "zh-CN": "所有轨迹点均重合，无法按速度移动。"
+  },
+  "ui.request.interrupted.check.the.local": {
+    "en": "Request interrupted. Check the local service before retrying.",
+    "zh-CN": "请求中断，结果未知。请检查本地服务和当前状态。"
+  },
+  "ui.import.or.draw.a.track": {
+    "en": "Import or draw a track first.",
+    "zh-CN": "还没有轨迹，请先上传或绘制。"
+  },
+  "ui.stop.the.current.session.first": {
+    "en": "Stop the current session first.",
+    "zh-CN": "已有播放会话，请先停止。"
+  },
+  "ui.no.active.session": {
+    "en": "No active session.",
+    "zh-CN": "当前没有播放会话。"
+  },
+  "ui.draw.at.least.two.points": {
+    "en": "Draw at least two points.",
+    "zh-CN": "至少需要 2 个绘制点。"
+  },
+  "ui.connection.or.stop.failed.check": {
+    "en": "Connection or stop failed. Check the device and clear status.",
+    "zh-CN": "设备连接或停止模拟失败，请检查连接和清除状态。"
+  },
+  "ui.dismiss": {
+    "en": "Dismiss",
+    "zh-CN": "关闭提示"
+  },
+  "ui.ready": {
+    "en": "Ready",
+    "zh-CN": "待播放"
+  },
+  "ui.playing": {
+    "en": "Playing",
+    "zh-CN": "播放中"
+  },
+  "ui.paused": {
+    "en": "Paused",
+    "zh-CN": "已暂停"
+  },
+  "ui.starting": {
+    "en": "Starting",
+    "zh-CN": "正在启动"
+  },
+  "ui.holding.endpoint": {
+    "en": "Holding endpoint",
+    "zh-CN": "保持终点"
+  },
+  "ui.status.unknown": {
+    "en": "Status unknown",
+    "zh-CN": "状态未知"
+  },
+  "ui.scanning": {
+    "en": "Scanning",
+    "zh-CN": "检测中"
+  },
+  "ui.sending": {
+    "en": "Sending",
+    "zh-CN": "正在发送"
+  },
+  "ui.stopping": {
+    "en": "Stopping",
+    "zh-CN": "停止中"
+  },
+  "ui.play.full.track": {
+    "en": "Play full track",
+    "zh-CN": "播放全程"
+  },
+  "ui.connect.an.iphone.first": {
+    "en": "Connect an iPhone first.",
+    "zh-CN": "请先连接 iPhone。"
+  },
+  "ui.choose.or.draw.a.track": {
+    "en": "Choose or draw a track first.",
+    "zh-CN": "请选择或绘制轨迹。"
+  },
+  "ui.complete.a.valid.preview.first": {
+    "en": "Complete a valid preview first.",
+    "zh-CN": "请先完成有效预览。"
+  },
+  "ui.finish.editing.on.the.map": {
+    "en": "Finish editing on the map first.",
+    "zh-CN": "请先结束地图编辑。"
+  },
+  "ui.play.alt.p": {
+    "en": "Play (Alt+P)",
+    "zh-CN": "开始播放（Alt+P）。"
+  },
+  "ui.resume.alt.p": {
+    "en": "Resume (Alt+P)",
+    "zh-CN": "继续播放（Alt+P）。"
+  },
+  "ui.pause.alt.p": {
+    "en": "Pause (Alt+P)",
+    "zh-CN": "暂停播放（Alt+P）。"
+  },
+  "ui.start.playback.to.pause": {
+    "en": "Start playback to pause.",
+    "zh-CN": "播放中才能暂停。"
+  },
+  "ui.resume": {
+    "en": "Resume",
+    "zh-CN": "继续"
+  },
+  "ui.service.error.http.v0": {
+    "en": "Service error (HTTP {v0}).",
+    "zh-CN": "服务响应异常（HTTP {v0}）。"
+  },
+  "ui.custom": {
+    "en": "Custom…",
+    "zh-CN": "自定义…"
+  },
+  "ui.pick.an.endpoint.on.the": {
+    "en": "Pick an endpoint on the route. Esc cancels.",
+    "zh-CN": "在轨迹上选取终点，Esc 退出。"
+  },
+  "ui.check.distance.speed.and.stop": {
+    "en": "Check distance, speed and stop duration.",
+    "zh-CN": "请检查分段数值。里程不能超过终点，速度和停留秒数须大于零。"
+  },
+  "ui.move": {
+    "en": "Move",
+    "zh-CN": "移动"
+  },
+  "ui.locate.on.map": {
+    "en": "Locate on map",
+    "zh-CN": "在地图上定位"
+  },
+  "ui.no.track.loaded": {
+    "en": "No track loaded",
+    "zh-CN": "尚未加载轨迹"
+  },
+  "ui.loop": {
+    "en": "Loop",
+    "zh-CN": "起终"
+  },
+  "ui.check.playback.settings": {
+    "en": "Check playback settings.",
+    "zh-CN": "请检查播放设置。"
+  },
+  "ui.calculating": {
+    "en": "Calculating…",
+    "zh-CN": "正在计算轨迹…"
+  },
+  "ui.samples": {
+    "en": "samples",
+    "zh-CN": "个采样点"
+  },
+  "ui.could.not.preview.check.settings": {
+    "en": "Could not preview. Check settings or choose another track.",
+    "zh-CN": "预览失败，请检查参数或更换轨迹。"
+  },
+  "ui.check.your.segments": {
+    "en": "Check your segments.",
+    "zh-CN": "请检查分段脚本。"
+  },
+  "ui.change": {
+    "en": "Change",
+    "zh-CN": "更换"
+  },
+  "ui.importing.v0": {
+    "en": "Importing {v0}…",
+    "zh-CN": "正在上传 {v0}…"
+  },
+  "ui.drawing.v0.pts": {
+    "en": "Drawing · {v0} pts ·",
+    "zh-CN": "绘制中 · {v0} 点 ·"
+  },
+  "ui.add.at.least.two.points": {
+    "en": "Add at least two points. Esc cancels.",
+    "zh-CN": "至少 2 点才能生成 · Esc 退出"
+  },
+  "ui.select.use.sketch.or.press": {
+    "en": "Select Use sketch or press Esc.",
+    "zh-CN": "点「用绘制轨迹」生成 · Esc 退出"
+  },
+  "ui.finish.drawing": {
+    "en": "Finish drawing",
+    "zh-CN": "结束绘制"
+  },
+  "ui.finish.drawing.esc": {
+    "en": "Finish drawing (Esc)",
+    "zh-CN": "结束绘制（Esc）"
+  },
+  "ui.exit": {
+    "en": "Exit",
+    "zh-CN": "退出"
+  },
+  "ui.click.to.add.points.ctrl": {
+    "en": "Click to add points. Ctrl+Z undoes and Esc exits.",
+    "zh-CN": "绘制中：点击地图添加点，Esc 退出，Ctrl+Z 撤销。"
+  },
+  "ui.click.at.least.two.points": {
+    "en": "Click at least two points on the map.",
+    "zh-CN": "在地图上点选路径点，至少 2 点。"
+  },
+  "ui.drawing.mode.click.to.add": {
+    "en": "Drawing mode. Click to add points or press Esc to exit.",
+    "zh-CN": "轨迹地图 · 绘制中：点击添加路径点，Esc 退出"
+  },
+  "ui.cancel.picking": {
+    "en": "Cancel picking",
+    "zh-CN": "取消选点"
+  },
+  "ui.pick.a.point.after.the": {
+    "en": "Pick a point after the previous endpoint.",
+    "zh-CN": "选点必须在上一段终点之后。"
+  },
+  "ui.snapped.to.v0.m": {
+    "en": "Snapped to {v0} m.",
+    "zh-CN": "已吸附到距起点 {v0} m。"
+  },
+  "ui.sketch": {
+    "en": "Sketch",
+    "zh-CN": "地图手绘"
+  },
+  "ui.already.at.the.end.of": {
+    "en": "Already at the end of the track.",
+    "zh-CN": "已到轨迹终点，无法再加移动段。"
+  },
+  "ui.new.track.name": {
+    "en": "New track name",
+    "zh-CN": "新轨迹名称"
+  },
+  "ui.save.name": {
+    "en": "Save name",
+    "zh-CN": "保存名称"
+  },
+  "ui.renamed.to.v0": {
+    "en": "Renamed to “{v0}”.",
+    "zh-CN": "已重命名为「{v0}」。"
+  },
+  "ui.updated": {
+    "en": "Updated",
+    "zh-CN": "已更新"
+  },
+  "ui.saved": {
+    "en": "Saved",
+    "zh-CN": "已保存"
+  },
+  "ui.udid.copied": {
+    "en": "UDID copied.",
+    "zh-CN": "UDID 已复制。"
+  },
+  "ui.copy.failed.select.and.copy": {
+    "en": "Copy failed. Select and copy manually.",
+    "zh-CN": "复制失败，请手动选择复制。"
+  },
+  "ui.the.log.is.empty": {
+    "en": "The log is empty.",
+    "zh-CN": "日志为空。"
+  },
+  "ui.log.copied": {
+    "en": "Log copied.",
+    "zh-CN": "日志已复制。"
+  },
+  "ui.select.the.text.in.the": {
+    "en": "Select the text in the log and copy it manually.",
+    "zh-CN": "复制失败，请在日志区手动选择复制。"
+  },
+  "ui.start": {
+    "en": "start",
+    "zh-CN": "起点"
+  },
+  "ui.end": {
+    "en": "end",
+    "zh-CN": "终点"
+  },
+  "ui.drag.the.v0.handle": {
+    "en": "Drag the {v0} handle",
+    "zh-CN": "拖动裁剪{v0}点"
+  },
+  "ui.release.to.snap.to.the": {
+    "en": "Release to snap to the route.",
+    "zh-CN": "拖到所需位置后松开，端点会吸附到轨迹。"
+  },
+  "ui.start.must.precede.end.the": {
+    "en": "Start must precede end. The handle was reset.",
+    "zh-CN": "起点必须在终点之前，端点已回到原位置。"
+  },
+  "ui.excluded.stops": {
+    "en": "Excluded stops:",
+    "zh-CN": "区间外的停留："
+  },
+  "ui.segment.v0.at.v1.m": {
+    "en": "Segment {v0} at {v1} m for {v2} s",
+    "zh-CN": "第 {v0} 段，原里程 {v1} m，{v2} 秒"
+  },
+  "ui.drag.the.handles.to.trim": {
+    "en": "Drag the handles to trim. Range 0–{v0} m.",
+    "zh-CN": "拖动地图上的「起」「终」调整区间，可选范围 0–{v0} m。"
+  },
+  "ui.enter.valid.start.and.end": {
+    "en": "Enter valid start and end distances.",
+    "zh-CN": "请输入有效的起终点里程。"
+  },
+  "ui.add.a.move.or.disable": {
+    "en": "Add a move or disable segments.",
+    "zh-CN": "先添加脚本移动段，或关闭分段脚本。"
+  },
+  "ui.preparing.range": {
+    "en": "Preparing range…",
+    "zh-CN": "正在预览区间…"
+  },
+  "ui.start.must.precede.end.maximum": {
+    "en": "Start must precede end. Maximum {v0} m.",
+    "zh-CN": "起点须小于终点，当前上限为 {v0} m。"
+  },
+  "ui.saved.v0": {
+    "en": "Saved “{v0}”.",
+    "zh-CN": "已保存「{v0}」。"
+  },
+  "ui.the.track.changed.preview.the": {
+    "en": "The track changed. Preview the range again.",
+    "zh-CN": "当前轨迹已更换，请重新预览区间。"
+  },
+  "ui.done": {
+    "en": "Done",
+    "zh-CN": "结束裁剪"
+  },
+  "ui.device.disconnected.waiting.to.reconnect": {
+    "en": "Device disconnected. Waiting to reconnect.",
+    "zh-CN": "设备已断开，等待重新连接。"
+  },
+  "ui.connect.via.usb.and.unlock": {
+    "en": "Connect via USB and unlock your iPhone.",
+    "zh-CN": "通过 USB 连接并解锁 iPhone。"
+  },
+  "ui.connection.settings": {
+    "en": "Connection settings",
+    "zh-CN": "连接设置"
+  },
+  "ui.device.status.unknown.refresh.to": {
+    "en": "Device status unknown. Refresh to retry.",
+    "zh-CN": "设备状态未知，请刷新。"
+  },
+  "ui.resume.draft": {
+    "en": "Resume draft",
+    "zh-CN": "继续草稿"
+  },
+  "ui.draft.unavailable": {
+    "en": "Draft unavailable",
+    "zh-CN": "草稿不可用"
+  },
+  "ui.could.not.save.check.other": {
+    "en": "Could not save. Check other tabs and browser storage.",
+    "zh-CN": "草稿未写入。请检查其他标签页或浏览器空间。"
+  },
+  "ui.could.not.save.the.draft": {
+    "en": "Could not save the draft. Save to your library.",
+    "zh-CN": "草稿未写入，请另存轨迹。"
+  },
+  "ui.this.removes.the.browser.draft": {
+    "en": "This removes the browser draft only. Library tracks are kept.",
+    "zh-CN": "只删除浏览器草稿，轨迹库不受影响。"
+  },
+  "ui.this.speed.preset.has.changed": {
+    "en": "This speed preset has changed. Check your configuration.",
+    "zh-CN": "草稿预设已更改，请检查配置。"
+  },
+  "ui.draft": {
+    "en": "Draft",
+    "zh-CN": "草稿"
+  },
+  "ui.from.library": {
+    "en": "From library",
+    "zh-CN": "来自轨迹库"
+  },
+  "ui.deselect.all": {
+    "en": "Deselect all",
+    "zh-CN": "取消全选"
+  },
+  "ui.no.matching.tracks": {
+    "en": "No matching tracks.",
+    "zh-CN": "没有匹配的轨迹。"
+  },
+  "ui.no.saved.tracks.yet": {
+    "en": "No saved tracks yet.",
+    "zh-CN": "轨迹库为空。"
+  },
+  "ui.segments": {
+    "en": "Segments",
+    "zh-CN": "分段"
+  },
+  "ui.manage.track": {
+    "en": "Manage track",
+    "zh-CN": "管理轨迹"
+  },
+  "ui.rename": {
+    "en": "Rename",
+    "zh-CN": "重命名"
+  },
+  "ui.duplicate": {
+    "en": "Duplicate",
+    "zh-CN": "复制"
+  },
+  "ui.browser.offline": {
+    "en": "Browser offline.",
+    "zh-CN": "浏览器处于离线状态。"
+  },
+  "ui.map.unavailable": {
+    "en": "Map unavailable.",
+    "zh-CN": "底图加载失败，可重试。"
+  },
+  "ui.using.the.offline.grid": {
+    "en": " Using the offline grid.",
+    "zh-CN": "当前使用离线网格。"
+  },
+  "ui.enter.a.maptiler.api.key": {
+    "en": "Enter a MapTiler API key to enable satellite imagery. Showing the street map.",
+    "zh-CN": "填写 MapTiler API Key 后即可显示卫星图。当前使用全球道路底图。"
+  },
+  "ui.satellite.unavailable.using.the.street": {
+    "en": "Satellite unavailable. Using the street map. Check your key or connection.",
+    "zh-CN": "卫星图加载失败，已切回全球道路底图。请检查网络或密钥后重试。"
+  },
+  "ui.clear.pending.reconnect.the.same": {
+    "en": "Clear pending. Reconnect the same iPhone and choose Clear simulation.",
+    "zh-CN": "待清除。请连接原 iPhone 后点「清除模拟」。"
+  },
+  "ui.stop.command.sent.verify.your": {
+    "en": "Stop command sent. Verify your position in Maps on the iPhone.",
+    "zh-CN": "停止命令已发送。请在 iPhone 地图确认当前位置。"
+  },
+  "ui.clear.pending.reconnect.and.select": {
+    "en": "Clear pending. Reconnect and select the original iPhone.",
+    "zh-CN": "有设备待清除。请重新连接并选择原 iPhone。"
+  },
+  "ui.direct.connection.verified": {
+    "en": "Direct connection verified.",
+    "zh-CN": "IP 直连已验证。"
+  },
+  "ui.using.usb.unplug.and.refresh": {
+    "en": "Using USB. Unplug and refresh to check Wi-Fi.",
+    "zh-CN": "当前使用 USB。拔线后点「刷新设备」检查 IP 直连。"
+  },
+  "ui.saved.ip.unavailable.check.wi": {
+    "en": "Saved IP unavailable. Check Wi-Fi or enter a new address.",
+    "zh-CN": "上次的 IP 连不上。请检查 Wi-Fi，或输入 iPhone 的新地址。"
+  },
+  "ui.pairing.failed.reconnect.via.usb": {
+    "en": "Pairing failed. Reconnect via USB and trust this computer.",
+    "zh-CN": "配对校验失败。请通过 USB 重新信任这台电脑。"
+  },
+  "ui.a.different.device.uses.this": {
+    "en": "A different device uses this address. Check your iPhone’s IP.",
+    "zh-CN": "上次的 IP 已分配给其他设备。请确认 iPhone 的新地址。"
+  },
+  "ui.could.not.verify.the.saved": {
+    "en": "Could not verify the saved IP. Connect manually.",
+    "zh-CN": "上次的 IP 直连无法验证，请手动重新连接。"
+  },
+  "ui.apple.mobile.device.service.is": {
+    "en": "Apple Mobile Device Service is unavailable.",
+    "zh-CN": "Apple 设备发现服务不可用。"
+  },
+  "ui.no.iphone.found": {
+    "en": "No iPhone found.",
+    "zh-CN": "自动发现未找到 iPhone。"
+  },
+  "ui.wi.fi.direct": {
+    "en": "Wi-Fi · Direct",
+    "zh-CN": "Wi-Fi · IP 直连"
+  },
+  "ui.enter.a.private.ipv4.address": {
+    "en": "Enter a private IPv4 address.",
+    "zh-CN": "请输入 iPhone 的局域网 IPv4 地址。"
+  },
+  "ui.check.the.address.wi.fi": {
+    "en": "Check the address, Wi-Fi and USB trust settings.",
+    "zh-CN": "连接失败。请检查 iPhone 的 IP 地址、Wi-Fi 和 USB 信任设置。"
+  },
+  "ui.check.the.ip.and.make": {
+    "en": "Check the IP and make sure your devices can reach each other on this network.",
+    "zh-CN": "连不上这个 IP。请确认 iPhone 和电脑在同一可互访网络，并检查 iPhone 的 IP。"
+  },
+  "ui.reconnect.the.iphone.and.choose": {
+    "en": "Reconnect the iPhone and choose Clear simulation.",
+    "zh-CN": "待清除。请重新连接 iPhone，再点「清除模拟」。"
+  },
+  "ui.another.session.is.using.this": {
+    "en": "Another session is using this iPhone. Stop it there first.",
+    "zh-CN": "这台 iPhone 已被另一个 Track Player 会话控制，请先到原会话停止模拟。"
+  },
+  "ui.select.the.device.that.is": {
+    "en": "Select the device that is playing.",
+    "zh-CN": "所选 iPhone 与正在播放的设备不同。"
+  },
+  "ui.connect.via.usb.and.trust": {
+    "en": "Connect via USB and trust this computer first.",
+    "zh-CN": "请先将 iPhone 通过 USB 连接到这台电脑并点按「信任」。"
+  },
+  "ui.update.dependencies.to.enable.direct": {
+    "en": "Update dependencies to enable direct Wi-Fi.",
+    "zh-CN": "当前依赖不支持 IP 直连。请按 README 重新安装项目依赖。"
+  },
+  "ui.another.device.is.using.this": {
+    "en": "Another device is using this address. Check the IP.",
+    "zh-CN": "该 IP 地址已分配给其他设备，请重新确认 iPhone 的地址。"
+  },
+  "ui.stop.playback.before.connecting": {
+    "en": "Stop playback before connecting.",
+    "zh-CN": "请先停止播放，再连接设备。"
+  },
+  "ui.allow.this.computer.to.connect": {
+    "en": "Allow this computer to connect to the trusted device over your local network.",
+    "zh-CN": "允许此电脑通过局域网连接已信任的设备。"
+  },
+  "ui.enable": {
+    "en": "Enable",
+    "zh-CN": "启用"
+  },
+  "ui.wi.fi.enabled.unplug.usb": {
+    "en": "Wi-Fi enabled. Unplug USB and refresh.",
+    "zh-CN": "已启用 Wi-Fi。拔掉 USB 后刷新设备。"
+  },
+  "ui.connecting": {
+    "en": "Connecting…",
+    "zh-CN": "正在连接…"
+  },
+  "ui.connected": {
+    "en": "Connected",
+    "zh-CN": "已连接"
+  },
+  "ui.remaining": {
+    "en": "· Remaining",
+    "zh-CN": "· 路线剩余"
+  },
+  "ui.estimated": {
+    "en": "Estimated",
+    "zh-CN": "预计"
+  },
+  "ui.limit": {
+    "en": "· Limit",
+    "zh-CN": "· 限时"
+  },
+  "ui.repeats": {
+    "en": "Repeats",
+    "zh-CN": "循环次数"
+  },
+  "ui.must.be.a.positive.integer": {
+    "en": " must be a positive integer.",
+    "zh-CN": "须为正整数。"
+  },
+  "ui.must.be.at.least.0": {
+    "en": " must be at least 0.1 with at most one decimal place.",
+    "zh-CN": "至少为 0.1，请保留一位小数。"
+  },
+  "ui.browser.storage.failed.save.to": {
+    "en": "Browser storage failed. Save to the library.",
+    "zh-CN": "浏览器未能保存编辑状态，请将轨迹保存到轨迹库。"
+  },
+  "ui.current.session": {
+    "en": "Current session",
+    "zh-CN": "当前会话"
+  },
+  "ui.local.service.disconnected.playback.status": {
+    "en": "Local service disconnected. Playback status unknown. Reconnecting…",
+    "zh-CN": "与本地服务失联，播放状态未知。正在重连，请确认服务仍在运行。"
+  },
+  "ui.jitter.m": {
+    "en": "Jitter · m",
+    "zh-CN": "抖动 σ m"
+  },
+  "ui.this.cannot.be.undone": {
+    "en": "This cannot be undone.",
+    "zh-CN": "删除后无法撤销。"
+  },
+  "ui.log.cleared": {
+    "en": "Log cleared.",
+    "zh-CN": "日志已清空。"
+  },
+  "ui.add.a.move.or.stop": {
+    "en": "Add a move or stop at the start.",
+    "zh-CN": "添加移动段或在起点停留。"
+  },
+  "library.deleteCount": {
+    "en": "Delete selected tracks ({n})?",
+    "zh-CN": "删除 {n} 条轨迹？"
+  },
+  "library.removed": {
+    "en": "Deleted: {n}.",
+    "zh-CN": "已删除 {n} 条。"
+  },
+  "library.failed": {
+    "en": "Failed: {n}. Try again.",
+    "zh-CN": "{n} 条未删除，请重试。"
+  },
+  "library.copied": {
+    "en": "Created “{name}”.",
+    "zh-CN": "已创建「{name}」。"
+  },
+  "clip.pick": {
+    "en": "Pick the {end} on the map. Esc cancels.",
+    "zh-CN": "点击地图选择{end}，Esc 退出。"
+  },
+  "leg.remove": {
+    "en": "Delete segment {n}",
+    "zh-CN": "删除第 {n} 段"
+  },
+  "track.saved": {
+    "en": "{action} “{name}”.",
+    "zh-CN": "{action}「{name}」。"
+  },
+  "map.walk": {
+    "zh-CN": "步行",
+    "en": "Walk"
+  },
+  "map.run": {
+    "zh-CN": "跑步",
+    "en": "Run"
+  },
+  "map.cycle": {
+    "zh-CN": "骑行",
+    "en": "Cycle"
+  },
+  "map.drive": {
+    "zh-CN": "驾车",
+    "en": "Drive"
+  },
+  "map.zoomIn": {
+    "zh-CN": "放大",
+    "en": "Zoom in"
+  },
+  "map.zoomOut": {
+    "zh-CN": "缩小",
+    "en": "Zoom out"
+  },
+  "log.empty": {
+    "en": "No activity yet.",
+    "zh-CN": "暂无日志。"
+  },
+  "log.holding": {
+    "en": "Holding at the endpoint.",
+    "zh-CN": "已到终点，正在保持位置。"
+  },
+  "log.summary": {
+    "en": "Playback · {n} samples · {km} km · {seconds} s",
+    "zh-CN": "播放 · {n} 个采样点 · {km} km · {seconds} 秒"
+  },
+  "library.missing": {
+    "en": "This track is missing or unreadable. Refresh the library.",
+    "zh-CN": "条目丢失或无法读取，请刷新轨迹库。"
+  },
+  "error.storage": {
+    "en": "Cannot access local files. Check permissions and free space.",
+    "zh-CN": "无法访问本地文件，请检查权限及剩余空间。"
+  },
+  "library.update": {
+    "en": "Replace the saved settings and segments?",
+    "zh-CN": "覆盖已保存的设置与分段？"
+  },
+  "ui.update.current.track": {
+    "en": "Update track",
+    "zh-CN": "更新条目"
+  },
+  "drawer.open": {
+    "en": "Open sidebar",
+    "zh-CN": "打开侧栏"
+  },
+  "segment.invalid": {
+    "en": "Check segment {n}. Use increasing distances, positive speeds and whole seconds.",
+    "zh-CN": "请检查第 {n} 段。里程应递增，速度应为正，停留秒数应为正整数。"
+  },
+  "draft.discardActive": {
+    "en": "This deletes the draft and turns off autosave. Your library and open edits are kept.",
+    "zh-CN": "这会删除草稿并关闭自动保存。当前编辑内容和轨迹库不受影响。"
+  },
+  "segment.stay": {
+    "en": "Stop",
+    "zh-CN": "停留"
+  },
+  "marker.start": {
+    "en": "S",
+    "zh-CN": "起"
+  },
+  "marker.end": {
+    "en": "E",
+    "zh-CN": "终"
+  },
+  "segment.toMeters": {
+    "en": "End · m",
+    "zh-CN": "距起点 m"
+  },
+  "unit.seconds": {
+    "en": "s",
+    "zh-CN": "秒"
+  },
+  "draft.confirmDiscard": {
+    "en": "Discard draft?",
+    "zh-CN": "放弃草稿？"
+  },
+  "map.keyRequired": {
+    "en": "Enter a MapTiler API key.",
+    "zh-CN": "请输入 MapTiler API Key。"
+  },
+  "map.credit": {
+    "en": "© AMap",
+    "zh-CN": "© 高德地图"
+  },
+  "device.confirmWifi": {
+    "en": "Enable Wi-Fi?",
+    "zh-CN": "启用 Wi-Fi 连接？"
+  },
+  "segment.needsSource": {
+    "en": "Import or draw a track first.",
+    "zh-CN": "先上传或绘制一条轨迹。"
+  },
+  "track.drop": {
+    "en": "Drop a GPX, KML or GeoJSON file here",
+    "zh-CN": "GPX / KML / GeoJSON · 或拖到此处"
+  },
+  "track.replace": {
+    "en": "{v0} · Click to replace",
+    "zh-CN": "{v0} · 点击可替换"
+  },
+  "clip.summary": {
+    "en": "{v0} m · {v1} samples · {v2} s",
+    "zh-CN": "{v0} m · {v1} 个采样点 · 预计 {v2} 秒"
+  },
+  "clip.move": {
+    "en": "Move to {v0} m · {v1} m/s",
+    "zh-CN": "移动到 {v0} m · {v1} m/s"
+  },
+  "clip.stay": {
+    "en": "Stop for {v0} s",
+    "zh-CN": "停留 {v0} 秒"
+  },
+  "language.chinese": {
+    "en": "简体中文",
+    "zh-CN": "简体中文"
+  },
+  "track.formats": {
+    "en": "GPX, KML or GeoJSON",
+    "zh-CN": "支持 GPX、KML 和 GeoJSON"
+  }
+}

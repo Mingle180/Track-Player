@@ -83,9 +83,21 @@ def preset_speed_mps(preset):
     return float(preset['kmh']) / 3.6
 
 
+PRESET_NAMES = (('Walk', '步行'), ('Run', '跑步'), ('Cycle', '骑行'), ('Drive', '驾车'))
+
+
+def preset_alias(name):
+    return next((pair for pair in PRESET_NAMES
+                 if str(name).casefold() in (pair[0].casefold(), pair[1])), None)
+
+
 def find_preset(name, config=None):
     """Look up a preset by its label (case-insensitive); None if not found."""
-    for p in speed_presets(config):
+    presets = speed_presets(config)
+    for p in presets:
         if str(p.get('label', '')).lower() == str(name).lower():
             return p
+    pair = preset_alias(name)
+    if pair:
+        return next((p for p in presets if preset_alias(p.get('label')) == pair), None)
     return None

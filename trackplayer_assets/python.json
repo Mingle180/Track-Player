@@ -1,0 +1,486 @@
+{
+  "cli.usage": {
+    "en": "usage: ",
+    "zh-CN": "用法："
+  },
+  "cli.invalid": {
+    "en": "Invalid arguments. ",
+    "zh-CN": "参数无效。"
+  },
+  "cli.language": {
+    "en": "Language for this command",
+    "zh-CN": "本次命令使用的语言"
+  },
+  "cli.play": {
+    "en": "Play a track on the selected device",
+    "zh-CN": "在所选设备上播放轨迹"
+  },
+  "cli.input": {
+    "en": "Input GPX, KML, GeoJSON or JSON file",
+    "zh-CN": "输入 GPX、KML、GeoJSON 或 JSON 文件"
+  },
+  "cli.output": {
+    "en": "Save the prepared GPX to this path",
+    "zh-CN": "将处理后的 GPX 保存到指定路径"
+  },
+  "cli.speed": {
+    "en": "Constant speed in m/s, sampled at 1 Hz",
+    "zh-CN": "固定速度（米/秒），每秒采样一次"
+  },
+  "cli.scale": {
+    "en": "Multiply recorded speed using timestamps",
+    "zh-CN": "根据轨迹时间戳按倍速播放"
+  },
+  "cli.preset": {
+    "en": "Speed preset (Walk, Run, Cycle, Drive or custom label)",
+    "zh-CN": "速度预设（步行、跑步、骑行、驾车或自定义名称）"
+  },
+  "cli.script": {
+    "en": "JSON segments and stops (examples/legs_demo.json)",
+    "zh-CN": "分段与停留脚本（见 examples/legs_demo.json）"
+  },
+  "cli.repeat": {
+    "en": "Number of passes (default 1)",
+    "zh-CN": "循环次数（默认 1）"
+  },
+  "cli.from_gcj02": {
+    "en": "Convert GCJ-02 input to WGS-84",
+    "zh-CN": "将高德或腾讯导出的 GCJ-02 轨迹转为 WGS-84"
+  },
+  "cli.udid": {
+    "en": "Target device UDID (required for multiple devices)",
+    "zh-CN": "目标设备 UDID（多台设备时必填）"
+  },
+  "cli.duration": {
+    "en": "Stop after SEC seconds (default until Enter)",
+    "zh-CN": "指定秒数后停止（默认按回车停止）"
+  },
+  "cli.clear": {
+    "en": "Send the stop-simulation command",
+    "zh-CN": "发送停止模拟命令"
+  },
+  "cli.devices": {
+    "en": "List connected iPhones",
+    "zh-CN": "列出已连接的 iPhone"
+  },
+  "cli.wifi_host": {
+    "en": "Local IPv4 address of a trusted iPhone",
+    "zh-CN": "已信任此电脑的 iPhone 局域网 IPv4 地址"
+  },
+  "cli.wifi": {
+    "en": "Enable Wi-Fi on a trusted iPhone over USB",
+    "zh-CN": "通过 USB 为已信任的 iPhone 启用 Wi-Fi 连接"
+  },
+  "cli.web": {
+    "en": "Open the local map workspace",
+    "zh-CN": "打开本地地图工作区"
+  },
+  "cli.port": {
+    "en": "Local port (default 8799)",
+    "zh-CN": "本地端口（默认 8799）"
+  },
+  "cli.no_open": {
+    "en": "Do not open the browser automatically",
+    "zh-CN": "不自动打开浏览器"
+  },
+  "cli.reuse": {
+    "en": "Reuse a running instance on the same port",
+    "zh-CN": "复用同一端口的现有实例"
+  },
+  "cli.gui": {
+    "en": "Open the desktop interface",
+    "zh-CN": "打开桌面界面"
+  },
+  "cli.convert": {
+    "en": "Convert GPX, KML or GeoJSON to GPX with 1 Hz timestamps",
+    "zh-CN": "将 GPX、KML 或 GeoJSON 转为每秒一个点的带时间戳 GPX"
+  },
+  "cli.description": {
+    "en": "Simulate iPhone GPS on Windows using a GPX, KML or GeoJSON track.",
+    "zh-CN": "在 Windows 上使用 GPX、KML 或 GeoJSON 轨迹模拟 iPhone 定位。"
+  },
+  "cli.noDevice": {
+    "en": "no iPhone detected.",
+    "zh-CN": "未发现 iPhone。"
+  },
+  "cli.stopSent": {
+    "en": "Stop-simulation command sent. Check the location on the iPhone.",
+    "zh-CN": "已发送停止模拟命令，请在 iPhone 上核对定位。"
+  },
+  "cli.wifiEnabled": {
+    "en": "Wi-Fi enabled. Unplug USB, then use trackplayer devices to check discovery.",
+    "zh-CN": "已启用 Wi-Fi 连接。拔掉 USB 后运行 trackplayer devices 检查设备。"
+  },
+  "cli.scriptRead": {
+    "en": "Cannot read {path}. {reason}",
+    "zh-CN": "无法读取 {path}。{reason}"
+  },
+  "cli.unknownPreset": {
+    "en": "Unknown preset {name}. Available presets: {names}",
+    "zh-CN": "未找到预设 {name}。可用预设为 {names}"
+  },
+  "cli.timed": {
+    "en": "Playing for {seconds:g} s, then stopping simulation.",
+    "zh-CN": "播放 {seconds:g} 秒后停止模拟。"
+  },
+  "cli.interactive": {
+    "en": "Press Enter to stop. Type p and press Enter to pause or resume.",
+    "zh-CN": "按回车停止。输入 p 再按回车可暂停或继续，暂停时保持位置。"
+  },
+  "cli.ctrlC": {
+    "en": "Press Ctrl+C to stop simulation.",
+    "zh-CN": "按 Ctrl+C 停止模拟。"
+  },
+  "cli.wrote": {
+    "en": "Wrote {path} · {n} points · {km:.2f} km · {duration:.0f} s",
+    "zh-CN": "已写入 {path}，共 {n} 个点，{km:.2f} km，播放时长 {duration:.0f} 秒"
+  },
+  "web.reuse": {
+    "en": "Track Player is already running: {url}",
+    "zh-CN": "Track Player 正在运行，已复用 {url}"
+  },
+  "web.older": {
+    "en": "An older Track Player is using {url}. Stop it in its launch window, then run the launcher again.",
+    "zh-CN": "旧版 Track Player 正在使用 {url}。请先在原窗口停止服务，再重新启动。"
+  },
+  "web.start": {
+    "en": "Track Player Web UI: {url}  (Ctrl+C to stop)",
+    "zh-CN": "Track Player 已启动，请访问 {url}（按 Ctrl+C 停止）"
+  },
+  "web.busy": {
+    "en": "error: cannot bind 127.0.0.1:{port} ({reason}). Pick a free port with --port, e.g. --port 8801.",
+    "zh-CN": "无法使用本地端口 {port}（{reason}）。请指定空闲端口，例如 --port 8801。"
+  },
+  "web.stop": {
+    "en": "Shutting down…",
+    "zh-CN": "正在关闭…"
+  },
+  "segment.error": {
+    "en": "Check segment {number}.",
+    "zh-CN": "请检查第 {number} 段。"
+  },
+  "gui.noTk": {
+    "en": "Tkinter is unavailable. Install Python with Tcl/Tk from python.org.",
+    "zh-CN": "缺少 Tkinter。请使用 python.org 的安装程序安装 Python 并勾选 Tcl/Tk。"
+  },
+  "gui.hint": {
+    "en": "Connect via USB and trust this computer, or check the Wi-Fi network.",
+    "zh-CN": "未检测到 iPhone：首次用 USB 信任电脑，或检查已启用 Wi-Fi 的设备是否在同一局域网。"
+  },
+  "gui.preset": {
+    "en": "Speed preset",
+    "zh-CN": "速度预设"
+  },
+  "gui.refine": {
+    "en": "Choose a preset, then adjust the speed.",
+    "zh-CN": "选预设自动填入定速，可再微调"
+  },
+  "gui.speed": {
+    "en": "Fixed (m/s)",
+    "zh-CN": "定速 (m/s)"
+  },
+  "gui.rate": {
+    "en": "Rate (×)",
+    "zh-CN": "倍速 (×)"
+  },
+  "gui.repeat": {
+    "en": "Repeats",
+    "zh-CN": "循环次数"
+  },
+  "gui.duration": {
+    "en": "Limit (s, blank for manual stop)",
+    "zh-CN": "时长 (秒，空=手动停止)"
+  },
+  "gui.browse": {
+    "en": "Browse…",
+    "zh-CN": "浏览…"
+  },
+  "gui.noFile": {
+    "en": "No file selected",
+    "zh-CN": "未选择文件"
+  },
+  "gui.activity": {
+    "en": "Activity",
+    "zh-CN": "日志"
+  },
+  "gui.open": {
+    "en": "Open track",
+    "zh-CN": "选择轨迹文件"
+  },
+  "gui.files": {
+    "en": "GPX/KML/GeoJSON tracks",
+    "zh-CN": "GPX/KML/GeoJSON 轨迹"
+  },
+  "gui.all": {
+    "en": "All files",
+    "zh-CN": "所有文件"
+  },
+  "gui.custom": {
+    "en": "Custom…",
+    "zh-CN": "自定义…"
+  },
+  "gui.choose": {
+    "en": "Choose a track first.",
+    "zh-CN": "请先选择轨迹文件。"
+  },
+  "gui.invalid": {
+    "en": "Enter a numeric speed, rate or time limit and a whole number of repeats.",
+    "zh-CN": "参数有误：速度/倍速/时长需为数字，循环次数需为整数。"
+  },
+  "gui.playing": {
+    "en": "Playing",
+    "zh-CN": "播放中"
+  },
+  "gui.notice": {
+    "en": "Playing. Click Stop to end simulation.",
+    "zh-CN": "播放中，点击「停止」结束模拟。"
+  },
+  "gui.stopSent": {
+    "en": "Stop command sent",
+    "zh-CN": "停止命令已发送"
+  },
+  "gui.stopping": {
+    "en": "Stopping simulation…",
+    "zh-CN": "正在停止模拟"
+  },
+  "gui.paused": {
+    "en": "Paused · holding position",
+    "zh-CN": "已暂停（坐标冻结）"
+  },
+  "gui.clearing": {
+    "en": "Clearing simulation…",
+    "zh-CN": "正在清除模拟"
+  },
+  "gui.incomplete": {
+    "en": "Clear pending",
+    "zh-CN": "清除未完成"
+  },
+  "gui.continue": {
+    "en": "Resume",
+    "zh-CN": "继续"
+  },
+  "gui.summary": {
+    "en": "{n} points · {km:.2f} km · {duration:.0f} s",
+    "zh-CN": "{n} 点 · {km:.2f} km · 播放 {duration:.0f} 秒"
+  },
+  "gui.parse": {
+    "en": "Could not read track. {reason}",
+    "zh-CN": "解析失败。{reason}"
+  },
+  "gui.missing": {
+    "en": "File not found. {path}",
+    "zh-CN": "文件不存在。{path}"
+  },
+  "gui.stop": {
+    "en": "Stop",
+    "zh-CN": "停止"
+  },
+  "gui.refresh": {
+    "en": "Refresh devices",
+    "zh-CN": "刷新设备"
+  },
+  "gui.idle": {
+    "en": "Idle",
+    "zh-CN": "空闲"
+  },
+  "gui.input": {
+    "en": "Input uses GCJ-02 (AMap/Tencent)",
+    "zh-CN": "源是 GCJ-02（高德/腾讯）"
+  },
+  "gui.options": {
+    "en": "Options",
+    "zh-CN": "参数"
+  },
+  "error.stop": {
+    "en": "error: unable to send stop-simulation command",
+    "zh-CN": "无法发送停止模拟命令。"
+  },
+  "error.noDevice": {
+    "en": "error: no iPhone detected. Connect by USB to configure Wi-Fi, or check the local network.",
+    "zh-CN": "没有发现 iPhone，请用 USB 连接或检查局域网。"
+  },
+  "error.emptyScript": {
+    "en": "error: script must be a non-empty list of legs",
+    "zh-CN": "脚本中至少需要一个分段。"
+  },
+  "error.timeout": {
+    "en": "error: timed out querying Apple Mobile Device Service",
+    "zh-CN": "Apple 移动设备服务响应超时。"
+  },
+  "error.trust": {
+    "en": "error: unlock the iPhone and trust this computer over USB first",
+    "zh-CN": "请解锁 iPhone，通过 USB 信任此电脑。"
+  },
+  "error.usb": {
+    "en": "error: connect the selected iPhone by USB before enabling Wi-Fi",
+    "zh-CN": "请先通过 USB 连接所选 iPhone。"
+  },
+  "error.confirm": {
+    "en": "error: the iPhone did not confirm Wi-Fi connections",
+    "zh-CN": "iPhone 未确认 Wi-Fi 连接。"
+  },
+  "error.timestamps": {
+    "en": "error: --scale needs timestamps on every point; use --speed instead",
+    "zh-CN": "倍速播放要求每个点都有时间戳，请改用 --speed。"
+  },
+  "error.zero": {
+    "en": "error: track has zero length",
+    "zh-CN": "轨迹长度为零，请检查坐标。"
+  },
+  "error.short": {
+    "en": "error: need at least 2 track points",
+    "zh-CN": "轨迹至少需要两个点。"
+  },
+  "error.address": {
+    "en": "iPhone address unreachable",
+    "zh-CN": "无法访问 iPhone 地址。"
+  },
+  "error.network": {
+    "en": "could not connect to a trusted iPhone at this IP",
+    "zh-CN": "无法在该地址连接到已信任的 iPhone。"
+  },
+  "error.ip": {
+    "en": "enter a private IPv4 address for the iPhone",
+    "zh-CN": "请输入 iPhone 的局域网 IPv4 地址。"
+  },
+  "error.changed": {
+    "en": "source changed; reopen track",
+    "zh-CN": "轨迹已更改，请重新打开。"
+  },
+  "error.invalid": {
+    "en": "invalid track file",
+    "zh-CN": "无法读取轨迹，请检查文件格式和坐标。"
+  },
+  "error.session": {
+    "en": "already playing",
+    "zh-CN": "请先停止当前播放。"
+  },
+  "error.stale": {
+    "en": "the source track changed; preview the range again",
+    "zh-CN": "轨迹已变化，请重新预览裁剪区间。"
+  },
+  "log.query": {
+    "en": "error: cannot list devices",
+    "zh-CN": "无法列出设备，请检查 Apple 移动设备服务"
+  },
+  "log.pending": {
+    "en": "warning: location clear is pending; reconnect the iPhone and retry.",
+    "zh-CN": "清除待重试，请重新连接 iPhone。"
+  },
+  "log.paused": {
+    "en": "paused; holding current position (keep-alive)...",
+    "zh-CN": "已暂停，正在保持位置。"
+  },
+  "log.resumed": {
+    "en": "resumed.",
+    "zh-CN": "继续播放。"
+  },
+  "log.clear": {
+    "en": "sending stop-simulation command...",
+    "zh-CN": "正在发送停止模拟命令…"
+  },
+  "log.done": {
+    "en": "done. stop-simulation command sent.",
+    "zh-CN": "已发送停止模拟命令。"
+  },
+  "log.sent": {
+    "en": "stop-simulation command sent.",
+    "zh-CN": "已发送停止模拟命令。"
+  },
+  "log.position": {
+    "en": "set location to ",
+    "zh-CN": "当前模拟位置 "
+  },
+  "log.device": {
+    "en": "device ",
+    "zh-CN": "设备 "
+  },
+  "log.failed": {
+    "en": "error: iPhone connection or location clear failed: ",
+    "zh-CN": "连接或清除模拟失败。"
+  },
+  "log.hold": {
+    "en": "track finished; holding ",
+    "zh-CN": "已经到达终点，正在保持位置 "
+  },
+  "log.multiple": {
+    "en": "error: multiple devices detected; pick one with --udid:",
+    "zh-CN": "检测到多台设备，请用 --udid 选择："
+  },
+  "log.enable": {
+    "en": "error: could not enable Wi-Fi on the iPhone: ",
+    "zh-CN": "无法在 iPhone 上启用 Wi-Fi。"
+  },
+  "log.clearFailed": {
+    "en": "error: reconnect the iPhone and retry clearing simulation.",
+    "zh-CN": "请重连 iPhone 后再次清除模拟。"
+  },
+  "error.speed": {
+    "en": "error: --speed must be > 0",
+    "zh-CN": "速度须满足 > 0"
+  },
+  "error.scale": {
+    "en": "error: --scale must be > 0",
+    "zh-CN": "倍速须满足 > 0"
+  },
+  "error.duration": {
+    "en": "error: --duration must be > 0",
+    "zh-CN": "时长须满足 > 0"
+  },
+  "error.repeat": {
+    "en": "error: --repeat must be >= 1",
+    "zh-CN": "循环次数须满足 >= 1"
+  },
+  "cli.examples": {
+    "en": "Examples:\n  trackplayer web\n  trackplayer play route.kml --speed 3 --repeat 2\n  trackplayer play route.gpx --preset Run\n  trackplayer play loop.gpx --script examples/legs_demo.json\n  trackplayer devices\n  trackplayer clear\n  trackplayer gui\nRequires Apple Mobile Device Service and Developer Mode. GPS only, no motion sensors.",
+    "zh-CN": "示例\n  trackplayer web\n  trackplayer play route.kml --speed 3 --repeat 2\n  trackplayer play route.gpx --preset 跑步\n  trackplayer play loop.gpx --script examples/legs_demo.json\n  trackplayer devices\n  trackplayer clear\n  trackplayer gui\n需要 Apple 移动设备服务和开发者模式。仅模拟定位，不模拟运动传感器。"
+  },
+  "cli.convertExample": {
+    "en": "Example: trackprep.py route.gpx --speed 3\nDefault output: <input>.play.gpx",
+    "zh-CN": "示例  trackprep.py route.gpx --speed 3\n默认输出为 <input>.play.gpx"
+  },
+  "gui.play": {
+    "en": "Play",
+    "zh-CN": "播放"
+  },
+  "gui.track": {
+    "en": "Track",
+    "zh-CN": "轨迹"
+  },
+  "gui.device": {
+    "en": "Device",
+    "zh-CN": "设备"
+  },
+  "gui.pause": {
+    "en": "Pause",
+    "zh-CN": "暂停"
+  },
+  "gui.clear": {
+    "en": "Clear simulation",
+    "zh-CN": "清除模拟"
+  },
+  "cli.summary": {
+    "en": "Device {device} · {n} samples · {km} km · {seconds} s",
+    "zh-CN": "设备 {device} · {n} 个采样点 · {km} km · {seconds} 秒"
+  },
+  "cli.resample": {
+    "en": "Missing timestamps. Using 3 m/s.",
+    "zh-CN": "缺少时间戳，将按每秒 3 米重新采样。"
+  },
+  "error.range": {
+    "en": "selected range is too short to form a track",
+    "zh-CN": "区间过短，无法生成轨迹。"
+  },
+  "error.data": {
+    "en": "error: stay jitter produces invalid coordinates",
+    "zh-CN": "停留抖动超出坐标范围。"
+  },
+  "error.pair": {
+    "en": "trust this computer over USB before connecting by IP",
+    "zh-CN": "通过 USB 信任此电脑后再用 IP 连接。"
+  },
+  "error.busy": {
+    "en": "this iPhone is already controlled by another Track Player session",
+    "zh-CN": "另一会话正在使用这台 iPhone。"
+  }
+}

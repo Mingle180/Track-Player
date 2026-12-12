@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""On-disk state for Track Player: last injected point + the track library.
+"""On-disk state for Track Player: the track library and device state.
 
 Everything lives under ~/.trackplayer (next to config.json):
   state.json                    last simulated position (GCJ-02 display coords)
+  wifi.json                     last verified direct Wi-Fi address and device ID
+  devices/<key>.json            device-specific stop-simulation state
+  devices/<key>.lock            cross-process playback/clear lock
   tracks/<id>/source.<ext>      saved track, original bytes
   tracks/<id>/meta.json         name / created / suffix / from_gcj02 / script / km / n
 
@@ -13,17 +16,24 @@ the whole store into a temp directory.
 GPL-3.0-or-later, same as the rest of Track Player.
 """
 
+import errno
+import hashlib
 import json
 import math
 import os
 import shutil
 import tempfile
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 SUFFIXES = ('.gpx', '.kml', '.geojson', '.json')
 _UNCHANGED = object()
+
+
+class DeviceBusyError(RuntimeError):
+    """Another Track Player process currently controls this iPhone."""
 
 
 def store_root(root=None):
@@ -72,21 +82,85 @@ def _valid_point(p):
     return -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0
 
 
-def load_last_point(root=None):
+def load_last_points(root=None):
     obj = _read_json(state_path(root)) or {}
-    p = obj.get('last_point')
-    return [float(p[0]), float(p[1])] if _valid_point(p) else None
+    return tuple([float(p[0]), float(p[1])] if _valid_point(p) else None
+                 for p in (obj.get('last_point'), obj.get('last_wgs84')))
 
 
-def save_last_point(lat, lon, root=None):
-    _write_json(state_path(root), {
+def load_last_point(root=None, *, wgs84=False):
+    return load_last_points(root)[int(wgs84)]
+
+
+def save_last_point(lat, lon, root=None, *, wgs84=None):
+    point = {
         'last_point': [float(lat), float(lon)],
         'saved_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-    })
+    }
+    if wgs84 is not None:
+        point['last_wgs84'] = [float(wgs84[0]), float(wgs84[1])]
+    _write_json(state_path(root), point)
 
 
 def forget_last_point(root=None):
     state_path(root).unlink(missing_ok=True)
+
+
+def device_key(udid):
+    return udid.replace('-', '').casefold()
+
+
+def _device_path(udid, suffix, root):
+    key = hashlib.sha256(device_key(udid).encode('utf-8')).hexdigest()
+    return store_root(root) / 'devices' / (key + suffix)
+
+
+@contextmanager
+def device_session(udid, root=None):
+    """Hold a per-device, cross-process lock until playback or clear finishes."""
+    path = _device_path(udid, '.lock', root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Keep the lock file in place. Removing it could let another process lock a
+    # new file while a third process still holds or is opening the original.
+    with path.open('a+b') as lock:
+        lock.seek(0)
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as e:
+            if e.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                raise
+            raise DeviceBusyError('this iPhone is already controlled by another Track Player session') from e
+        yield
+
+
+def clear_status(udid, root=None):
+    row = _read_json(_device_path(udid, '.json', root)) or {}
+    status = row.get('clear_status')
+    return status if status in ('pending', 'sent') else None
+
+
+def save_clear_status(udid, status, root=None):
+    _write_json(_device_path(udid, '.json', root), {'clear_status': status})
+
+
+def has_pending_clear(root=None):
+    directory = store_root(root) / 'devices'
+    return any((_read_json(path) or {}).get('clear_status') == 'pending' for path in directory.glob('*.json'))
+
+
+def load_wifi(root=None):
+    row = _read_json(store_root(root) / 'wifi.json') or {}
+    host, udid = row.get('host'), row.get('udid')
+    return (host, udid) if all(isinstance(value, str) and value for value in (host, udid)) else None
+
+
+def save_wifi(host, udid, root=None):
+    _write_json(store_root(root) / 'wifi.json', {'host': host, 'udid': udid})
 
 
 def _entry_dir(tid, root=None):

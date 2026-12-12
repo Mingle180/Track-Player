@@ -18,6 +18,22 @@ class PrepareBaselineTest(unittest.TestCase):
         self.assertAlmostEqual(pts[-1][0], line[-1][0], places=6)
         self.assertAlmostEqual(pts[-1][1], line[-1][1], places=6)
 
+    def test_antimeridian_sampling_and_clipping_follow_the_short_crossing(self):
+        points = [(0.0, 179.9, None), (0.0, -179.9, None)]
+        distances = trackprep.cumulative_lengths(points)
+        total = distances[-1]
+        samples = trackprep.resample(points, total / 4)
+        self.assertTrue(all(abs(lon) >= 179.9 for _, lon, _ in samples))
+        self.assertAlmostEqual(abs(trackprep.point_at(points, distances, total / 2)[1]), 180.0)
+        along, _, lon = trackprep.project_point(points, distances, .0001, -179.95)
+        self.assertAlmostEqual(along / total, .75)
+        self.assertAlmostEqual(lon, -179.95)
+
+    def test_half_world_tie_matches_the_map_eastward_direction(self):
+        points = [(0.0, 170.0, None), (0.0, -10.0, None)]
+        distances = trackprep.cumulative_lengths(points)
+        self.assertAlmostEqual(trackprep.point_at(points, distances, distances[-1] / 2)[1], -100.0)
+
     def test_scale_requires_timestamps(self):
         with self.assertRaises(SystemExit):
             trackprep.prepare(tmp_gpx(north_line(100), times=False), scale=2.0)

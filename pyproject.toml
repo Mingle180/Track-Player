@@ -4,20 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "track-player"
-version = "0.6.0"
-description = "Simulate iPhone GPS along GPX/KML tracks on Windows for app testing (no Mac, no jailbreak, no app changes)."
+version = "0.12.0"
+description = "Preview GPX, KML and GeoJSON tracks on Windows and replay them on an iPhone for app testing."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-or-later" }
 authors = [{ name = "Track Player contributors" }]
-keywords = ["iphone", "gps", "gpx", "kml", "location", "simulation", "pymobiledevice3", "testing"]
+keywords = ["iphone", "gps", "gpx", "kml", "geojson", "location", "simulation", "pymobiledevice3", "testing"]
 classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
     "Operating System :: Microsoft :: Windows",
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Testing",
 ]
-dependencies = ["pymobiledevice3"]
+dependencies = ["pymobiledevice3>=11.66.1"]
+
+[project.urls]
+Homepage = "https://github.com/Mingle180/Track-Player"
+Issues = "https://github.com/Mingle180/Track-Player/issues"
 
 [project.scripts]
 trackplayer = "trackplayer:main"
@@ -25,4 +29,8 @@ trackplayer-gui = "trackplayer_gui:main"
 trackplayer-web = "trackplayer_web:main"
 
 [tool.setuptools]
-py-modules = ["trackplayer", "trackprep", "trackplayer_gui", "trackplayer_config", "trackplayer_web", "trackplayer_store"]
+py-modules = ["trackplayer", "trackprep", "trackplayer_gui", "trackplayer_config", "trackplayer_web", "trackplayer_store", "trackplayer_i18n"]
+packages = ["trackplayer_assets"]
+
+[tool.setuptools.package-data]
+trackplayer_assets = ["*.css", "*.js", "*.html", "*.svg", "*.json", "leaflet/LICENSE", "leaflet/*.js", "leaflet/*.css", "leaflet/*.map", "leaflet/images/*.png"]

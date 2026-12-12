@@ -22,6 +22,7 @@ demo_loop3.gpx
 # Scratch / screenshots
 *.png
 *.jpg
+!trackplayer_assets/leaflet/images/*.png
 
 # Documentation assets (committed)
 !docs/*.png

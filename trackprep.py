@@ -9,7 +9,10 @@ import sys
 import xml.etree.ElementTree as ET
 from bisect import bisect_left, bisect_right
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
+import trackplayer_i18n as i18n
+from trackplayer_i18n import tr
 
 BASE_TIME = datetime(2000, 1, 1, tzinfo=timezone.utc)
 EARTH_R = 6371000.0
@@ -124,7 +127,25 @@ def haversine(lat1, lon1, lat2, lon2):
     dp = p2 - p1
     dl = math.radians(lon2 - lon1)
     h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * EARTH_R * math.asin(math.sqrt(h))
+    return 2 * EARTH_R * math.asin(math.sqrt(min(h, 1.0)))
+
+
+def _short_longitude(degrees):
+    if -180 <= degrees <= 180:
+        return degrees
+    return (degrees + 180) % 360 - 180
+
+
+def _longitude_delta(start, end):
+    signed = _short_longitude(end - start)
+    # Match the map's eastward tie break for paths exactly half a world wide.
+    return 180 if signed == -180 else signed
+
+
+def _interpolate_longitude(start, end, fraction):
+    if fraction == 1:
+        return end
+    return _short_longitude(start + _longitude_delta(start, end) * fraction)
 
 
 def resample(points, speed):
@@ -146,7 +167,7 @@ def resample(points, speed):
         cum, lat1, lon1, lat2, lon2, d = segs[idx]
         frac = min(max((dist - cum) / d, 0.0), 1.0)
         out.append((lat1 + (lat2 - lat1) * frac,
-                    lon1 + (lon2 - lon1) * frac,
+                    _interpolate_longitude(lon1, lon2, frac),
                     BASE_TIME + timedelta(seconds=i)))
     end_t = BASE_TIME + timedelta(seconds=total / speed)
     if out[-1][2] < end_t:
@@ -217,15 +238,17 @@ def wgs84_to_gcj02(lat, lon):
     return lat + dlat, lon + dlon
 
 
-def write_gpx(path, points, name):
+def write_gpx(path, points, name, *, exact=False):
     gpx = ET.Element('gpx', {'version': '1.1', 'creator': 'trackprep',
                              'xmlns': 'http://www.topografix.com/GPX/1/1'})
     trk = ET.SubElement(gpx, 'trk')
     ET.SubElement(trk, 'name').text = name
     seg = ET.SubElement(trk, 'trkseg')
+    coord = (lambda value: format(Decimal(str(value)), 'f')) if exact else '{:.7f}'.format
     for lat, lon, t in points:
-        pt = ET.SubElement(seg, 'trkpt', {'lat': f'{lat:.7f}', 'lon': f'{lon:.7f}'})
-        ET.SubElement(pt, 'time').text = t.isoformat().replace('+00:00', 'Z')
+        pt = ET.SubElement(seg, 'trkpt', {'lat': coord(lat), 'lon': coord(lon)})
+        if t is not None:
+            ET.SubElement(pt, 'time').text = t.isoformat().replace('+00:00', 'Z')
     ET.ElementTree(gpx).write(path, encoding='utf-8', xml_declaration=True)
 
 
@@ -278,7 +301,7 @@ def point_at(points, cum, dist):
     frac = (dist - cum[i]) / seg if seg > 0 else 0.0
     lat1, lon1, _ = points[i]
     lat2, lon2, _ = points[i + 1]
-    return lat1 + (lat2 - lat1) * frac, lon1 + (lon2 - lon1) * frac
+    return lat1 + (lat2 - lat1) * frac, _interpolate_longitude(lon1, lon2, frac)
 
 
 def slice_track(points, cum, start_m, end_m):
@@ -292,32 +315,43 @@ def slice_track(points, cum, start_m, end_m):
     return out
 
 
-def project_point(points, cum, lat, lon):
-    """Snap (lat, lon) onto the polyline; return (along_m, snap_lat, snap_lon).
-
-    Uses a local tangent plane anchored at the query point: exact enough for
-    track-scale geometry and far cheaper than per-segment haversine iteration.
-    """
+def _projection_candidates(points, cum, lat, lon, limit):
     coslat = math.cos(math.radians(lat))
-    best_d2 = float('inf')
-    best = (0.0, points[0][0], points[0][1])
     for i in range(len(points) - 1):
+        if cum[i] > limit:
+            break
+        span = cum[i + 1] - cum[i]
+        stop = (limit - cum[i]) / span if cum[i + 1] > limit else 1.0
         lat1, lon1, _ = points[i]
         lat2, lon2, _ = points[i + 1]
-        ax = (lon1 - lon) * coslat * M_PER_DEG_LAT
+        delta_lon = _longitude_delta(lon1, lon2)
+        mid_lon = _short_longitude(lon1 - lon + delta_lon / 2)
+        ax = (mid_lon - delta_lon / 2) * coslat * M_PER_DEG_LAT
         ay = (lat1 - lat) * M_PER_DEG_LAT
-        bx = (lon2 - lon) * coslat * M_PER_DEG_LAT
+        bx = (mid_lon + delta_lon / 2) * coslat * M_PER_DEG_LAT
         by = (lat2 - lat) * M_PER_DEG_LAT
         dx, dy = bx - ax, by - ay
         ll = dx * dx + dy * dy
-        t = 0.0 if ll == 0 else min(1.0, max(0.0, -(ax * dx + ay * dy) / ll))
+        t = 0.0 if ll == 0 else min(stop, max(0.0, -(ax * dx + ay * dy) / ll))
         px, py = ax + dx * t, ay + dy * t
         d2 = px * px + py * py
-        if d2 < best_d2:
-            best_d2 = d2
-            best = (cum[i] + t * (cum[i + 1] - cum[i]),
-                    lat1 + (lat2 - lat1) * t, lon1 + (lon2 - lon1) * t)
-    return best
+        along = limit if stop < 1 and t == stop else cum[i] + t * span
+        yield d2, along, lat1 + (lat2 - lat1) * t, _interpolate_longitude(lon1, lon2, t)
+
+
+def project_point(points, cum, lat, lon, *, near_m=None, limit=None):
+    """Snap to the polyline using a local tangent plane at the query point."""
+    if limit is None:
+        limit = cum[-1]
+    candidates = _projection_candidates(points, cum, lat, lon, limit)
+    nearest = min(candidates, key=lambda hit: hit[0], default=(math.inf, 0.0, *points[0][:2]))
+    if near_m is None:
+        return nearest[1:]
+    # Nearby branches at a crossing or on an out-and-back route can be equally
+    # close on the map. Within half a metre, prefer the endpoint's current branch.
+    distance_limit = (math.sqrt(nearest[0]) + 0.5) ** 2
+    close = (hit for hit in _projection_candidates(points, cum, lat, lon, limit) if hit[0] <= distance_limit)
+    return min(close, key=lambda hit: (abs(hit[1] - near_m), hit[0]), default=nearest)[1:]
 
 
 def _script_number(value, n, field):
@@ -385,9 +419,94 @@ def validate_script(points, script, repeat_n=1):
     _script_plan(points, script, repeat_n)
 
 
+def _clip_endpoint(points, cum, distance, *, end=False):
+    index = bisect_left(cum, distance)
+    if cum[index] == distance:
+        return points[bisect_right(cum, distance) - 1 if end else index]
+    before, after = points[index - 1][2], points[index][2]
+    fraction = (distance - cum[index - 1]) / (cum[index] - cum[index - 1])
+    stamp = None if before is None or after is None else before + (after - before) * fraction
+    return (*point_at(points, cum, distance), stamp)
+
+
+def _clip_basis(points, script):
+    cum, steps = _script_plan(points, script, 1) if script is not None else (cumulative_lengths(points), [])
+    limit = max((target for kind, _, _, target, _ in steps if kind == 'move'),
+                default=0 if script is not None else cum[-1])
+    return cum, steps, limit
+
+
+def _check_clip_range(start, end, limit, script):
+    if not 0 <= start < end <= limit:
+        raise ValueError(f'range must have 0 <= start < end <= {limit:.3f} m'
+                         + (' within the script' if script is not None else ''))
+
+
+def project_clip_endpoint(points, start, end, which, lat, lon, script=None):
+    """Snap a crop endpoint without crossing the other endpoint or the script limit."""
+    cum, _, limit = _clip_basis(points, script)
+    _check_clip_range(start, end, limit, script)
+    moving_start = which == 'start'
+    result = project_point(points, cum, lat, lon, near_m=start if moving_start else end, limit=limit)
+    if (moving_start and result[0] >= end) or (not moving_start and result[0] <= start):
+        raise ValueError('the start must stay before the end')
+    return result
+
+
+def clip_track(points, start, end=None, script=None):
+    """Clip a source range and rebase script distances to its actual geometry."""
+    cum, steps, limit = _clip_basis(points, script)
+    end = limit if end is None else end
+    _check_clip_range(start, end, limit, script)
+    first, last = bisect_left(cum, start), bisect_left(cum, end)
+    if cum[first] == start:
+        first += 1
+    if cum[last] == end:
+        last = bisect_right(cum, end) - 1
+    clipped = [_clip_endpoint(points, cum, start), *points[first:last], _clip_endpoint(points, cum, end, end=True)]
+    lengths = cumulative_lengths(clipped)
+    if not lengths[-1] > 0:
+        raise ValueError('selected range is too short to form a track')
+    offsets = [start, *cum[first:last], end]
+    legs, omitted = [], []
+    for index, (kind, ticks, cursor, target, speed) in enumerate(steps, 1):
+        if kind == 'stay':
+            if start <= cursor <= end:
+                leg = dict(script[index - 1])
+                leg['seed'] = leg.get('seed', 0) + index - len(legs) - 1
+                legs.append(leg)
+            else:
+                omitted.append({'index': index, 'at_m': cursor, 'seconds': ticks})
+        elif max(start, cursor) < (stop := min(end, target)):
+            i = bisect_left(offsets, stop)
+            fraction = (stop - offsets[i - 1]) / (offsets[i] - offsets[i - 1])
+            distance = lengths[i] if fraction == 1 else lengths[i - 1] + fraction * (lengths[i] - lengths[i - 1])
+            legs.append({'type': 'move', 'to_m': distance, 'speed': speed})
+    return clipped, legs or None, omitted, end, limit
+
+
 def compile_script(points, script, repeat_n=1):
     """Compile a movement script into a strictly 1 Hz WGS-84 point list."""
     cum, steps = _script_plan(points, script, repeat_n)
+    return _compile_script(points, cum, steps)
+
+
+def compile_script_preview(points, script, repeat_n=1):
+    """Return compiled samples and the geometry and timing of each leg."""
+    cum, steps = _script_plan(points, script, repeat_n)
+    segments = []
+    for kind, ticks, start, target, speed in steps:
+        segment = {'type': kind, 'duration_s': ticks, 'start_m': start}
+        if kind == 'move':
+            segment.update(distance_m=target - start, speed=speed,
+                           points=slice_track(points, cum, start, target))
+        else:
+            segment['points'] = [(*point_at(points, cum, start), None)]
+        segments.append(segment)
+    return _compile_script(points, cum, steps), cum[-1], segments
+
+
+def _compile_script(points, cum, steps):
     out = [(*points[0][:2], BASE_TIME)]
     for kind, ticks, cursor, target, value in steps:
         if kind == 'move':
@@ -415,6 +534,11 @@ def compile_script(points, script, repeat_n=1):
 def prepare(input_path, speed=None, scale=None, repeat_n=1, from_gcj02=False, script=None):
     """Parse a GPX/KML/GeoJSON file and return a 1 Hz-timestamped WGS-84 point list."""
     points = parse_track(input_path, from_gcj02)
+    return prepare_points(points, speed, scale, repeat_n, script)
+
+
+def prepare_points(points, speed=None, scale=None, repeat_n=1, script=None):
+    """Prepare already parsed WGS-84 vertices using the playback timing rules."""
 
     if script is not None:
         if speed is not None or scale is not None:
@@ -429,35 +553,28 @@ def prepare(input_path, speed=None, scale=None, repeat_n=1, from_gcj02=False, sc
     elif all(t is not None for _, _, t in points):
         points = normalize(points)
     else:
-        print('note: missing timestamps, resampling at default --speed 3')
+        print(tr('cli.resample'))
         points = resample(points, 3.0)
 
     return repeat(points, repeat_n)
 
 
 def main():
-    ap = argparse.ArgumentParser(
-        description='Convert GPX/KML/GeoJSON to a 1 Hz-timestamped GPX for pymobiledevice3 simulate-location play.',
+    ap = i18n.parser(
+        description='cli.convert',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog='Play: pymobiledevice3 developer dvt simulate-location play OUT.gpx\n'
-               'Restore: pymobiledevice3 developer dvt simulate-location clear\n'
-               '\n'
-               'Notes:\n'
-               '  - Keep USB connected and the play command running; simulation stops on disconnect/Ctrl+C.\n'
-               '  - Simulation replaces location device-wide; run clear afterwards (reboot always restores).\n'
-               '  - Only GPS coordinates are simulated, not pedometer/motion sensors.\n'
-               '  - Multiple devices: add --udid <UDID> to the pymobiledevice3 command.')
-    ap.add_argument('input', help='input .gpx / .kml / .geojson / .json file')
-    ap.add_argument('-o', '--output', help='output .gpx (default: <input>.play.gpx)')
+        epilog='cli.convertExample')
+    ap.add_argument('input', help=tr('cli.input'))
+    ap.add_argument('-o', '--output', help=tr('cli.output'))
     g = ap.add_mutually_exclusive_group()
     g.add_argument('--speed', type=float, metavar='MPS',
-                   help='constant speed in m/s, resampled to 1 point/sec (e.g. 3 = running)')
+                   help=tr('cli.speed'))
     g.add_argument('--scale', type=float, metavar='X',
-                   help='speed multiplier vs recorded timestamps (e.g. 2 = twice as fast)')
+                   help=tr('cli.scale'))
     ap.add_argument('--repeat', type=int, default=1, metavar='N',
-                    help='repeat the track N times (default 1)')
+                    help=tr('cli.repeat'))
     ap.add_argument('--from-gcj02', action='store_true',
-                    help='input is GCJ-02 (AMap/Tencent); convert to WGS-84')
+                    help=tr('cli.from_gcj02'))
     args = ap.parse_args()
 
     if args.speed is not None and args.speed <= 0:
@@ -467,13 +584,18 @@ def main():
     if args.repeat < 1:
         ap.error('--repeat must be >= 1')
 
-    points = prepare(args.input, args.speed, args.scale, args.repeat, args.from_gcj02)
+    try:
+        points = prepare(args.input, args.speed, args.scale, args.repeat, args.from_gcj02)
+    except ET.ParseError:
+        sys.exit(tr('error.invalid'))
+    except (SystemExit, OSError, ValueError) as exc:
+        sys.exit(i18n.localize(exc))
 
     out = args.output or str(Path(args.input).with_suffix('')) + '.play.gpx'
     write_gpx(out, points, Path(args.input).stem)
     dist = sum(haversine(a[0], a[1], b[0], b[1]) for a, b in zip(points, points[1:]))
     dur = (points[-1][2] - points[0][2]).total_seconds()
-    print(f'wrote {out}: {len(points)} points, {dist / 1000:.2f} km, {dur:.0f} s playback')
+    print(tr('cli.wrote', path=out, n=len(points), km=dist / 1000, duration=dur))
 
 
 if __name__ == '__main__':

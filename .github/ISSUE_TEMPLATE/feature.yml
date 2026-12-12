@@ -1,0 +1,14 @@
+name: Feature request / 功能建议
+description: Describe a workflow you want to improve / 描述需要改进的流程
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to test? / 想完成什么测试？
+      description: Use synthetic data and omit personal information. 请使用合成数据，隐去个人信息。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed workflow and alternatives / 建议的流程与其他方案

@@ -1,0 +1,3 @@
+# Preserve CRLF when downloading a source ZIP on Windows.
+*.cmd -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+trackplayer_assets/leaflet/** linguist-vendored
