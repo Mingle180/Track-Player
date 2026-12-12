@@ -367,6 +367,10 @@
     "en": "warning: location clear is pending; reconnect the iPhone and retry.",
     "zh-CN": "清除待重试，请重新连接 iPhone。"
   },
+  "log.reconnect": {
+    "en": "Wi-Fi channel closed. Reconnecting to the same iPhone once...",
+    "zh-CN": "Wi-Fi 通道已关闭，正在尝试重新连接原 iPhone（仅重试一次）…"
+  },
   "log.paused": {
     "en": "paused; holding current position (keep-alive)...",
     "zh-CN": "已暂停，正在保持位置。"

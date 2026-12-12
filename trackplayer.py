@@ -25,7 +25,7 @@ import logging
 import subprocess
 import sys
 import threading
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
 
@@ -291,12 +291,41 @@ async def _play_async(points, udid, duration, stop_event, on_log, keepalive, on_
         return loop.time() >= end
 
     options = {'wifi_host': wifi_host} if wifi_host else {}
-    async with _location_channel(udid, **options) as ls:
+    from pymobiledevice3.exceptions import ConnectionTerminatedError
+
+    class PlaybackStopped(Exception):
+        """Stop or duration elapsed during a channel change."""
+
+    async with AsyncExitStack() as channels:
+        ls = await channels.enter_async_context(_location_channel(udid, **options))
+        retried = False
         end = loop.time() + duration if duration else None
         last = None
         needs_clear = store.clear_status(udid, root=session_root) == 'pending'
 
-        async def inject(lat, lon):
+        async def inject(lat, lon, *, holding=False):
+            nonlocal ls, retried
+            try:
+                await asyncio.wait_for(ls.set(lat, lon), timeout=8)
+                return
+            except ConnectionTerminatedError:
+                if not wifi_host or retried or stopped():
+                    raise
+
+            # Only one userspace tunnel may exist. Revalidate the original
+            # serial at the original address before retrying this same sample.
+            retried = True
+            on_log('Wi-Fi channel closed. Reconnecting to the same iPhone once...')
+            ls = None
+            await channels.aclose()
+            if stopped():
+                raise PlaybackStopped
+            ls = await asyncio.wait_for(
+                channels.enter_async_context(_location_channel(udid, **options)), timeout=10)
+            if not holding and paused():
+                await pause_gate()
+            if stopped():
+                raise PlaybackStopped
             await asyncio.wait_for(ls.set(lat, lon), timeout=8)
 
         async def pause_gate():
@@ -313,7 +342,7 @@ async def _play_async(points, udid, duration, stop_event, on_log, keepalive, on_
             on_log('paused; holding current position (keep-alive)...')
             while paused() and not stop_set():
                 if last is not None:
-                    await inject(*last)
+                    await inject(*last, holding=True)
                     if on_point is not None:
                         on_point(last[0], last[1])
                 deadline = loop.time() + keepalive
@@ -369,16 +398,19 @@ async def _play_async(points, udid, duration, stop_event, on_log, keepalive, on_
                 on_log(f'track finished; holding {last[0]:.6f} {last[1]:.6f} '
                        f'(keep-alive every {keepalive:g}s)...')
                 while not stopped():
-                    await inject(*last)
+                    await inject(*last, holding=True)
                     if on_point is not None:
                         on_point(last[0], last[1])
                     await nap(keepalive)
+        except PlaybackStopped:
+            pass
         finally:
-            if needs_clear:
+            # If reopening failed, play_track handles the pending clear.
+            if needs_clear and ls is not None:
                 on_log('sending stop-simulation command...')
                 await asyncio.wait_for(ls.clear(), timeout=8)
                 store.save_clear_status(udid, 'sent', root=session_root)
-        return needs_clear
+        return needs_clear and ls is not None
 
 
 def play_track(input_path, *, speed=None, scale=None, repeat=1, from_gcj02=False,

@@ -4,7 +4,7 @@
 
 [English](README.md) · **简体中文**　|　Windows 10/11 · Python 3.10+ · [GPL-3.0-or-later](LICENSE)
 
-[![Windows 测试](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml/badge.svg?branch=master)](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml)　**[下载 0.12.0 预览版源码 (ZIP)](https://github.com/Mingle180/Track-Player/archive/refs/heads/master.zip)**
+[![Windows 测试](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml/badge.svg?branch=master)](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml)　**[下载 0.12.0 源码 (ZIP)](https://github.com/Mingle180/Track-Player/archive/refs/tags/v0.12.0.zip)**
 
 ![Track Player 在地图上预览旧金山滨水区的 GeoJSON 轨迹](docs/web-012-map-zh.png)
 

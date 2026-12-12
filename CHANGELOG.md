@@ -1,6 +1,10 @@
 # Changelog · 更新记录
 
-## 0.12.0 · Unreleased / 尚未发布
+## 0.12.0 · 2026-12-12
+
+Direct Wi-Fi playback now retries a closed location channel once at the failed point, with the same paired phone and IP. A second failure ends playback and triggers cleanup.
+
+Wi-Fi 直连播放时，如果设备通道关闭，程序会在原地址重新核对同一台已配对手机，重试当前点一次。再次失败则结束播放并尝试清除模拟。
 
 Cumulative changes since the public v0.6.0 release. Local milestones below do not imply separate public releases.
 

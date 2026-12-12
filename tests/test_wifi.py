@@ -15,6 +15,61 @@ from tests.trackprep_fixtures import north_line, tmp_gpx
 
 
 class DeviceTransportTest(unittest.TestCase):
+    def test_wifi_channel_loss_retries_only_the_failed_point_once(self):
+        from pymobiledevice3.exceptions import ConnectionTerminatedError
+        for case in ('recover', 'stop', 'twice', 'usb', 'changed'):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as root:
+                host = None if case == 'usb' else '192.168.137.53'
+                stop = threading.Event()
+                first, second = AsyncMock(), AsyncMock()
+                first.set.side_effect = [None, ConnectionTerminatedError('closed')]
+                if case == 'twice':
+                    second.set.side_effect = ConnectionTerminatedError('closed')
+                visits, progress = [], []
+
+                @asynccontextmanager
+                async def channel(serial, *, wifi_host=None):
+                    self.assertEqual((serial, wifi_host), ('phone', host))
+                    visits.append('open')
+                    if len(visits) == 1:
+                        try:
+                            yield first
+                        finally:
+                            visits.append('closed')
+                        return
+                    self.assertEqual(visits, ['open', 'closed', 'open'])
+                    if case == 'stop':
+                        stop.set()
+                    if case == 'changed':
+                        raise player.WifiConnectionError('device_changed', 'wrong device')
+                    yield second
+
+                def advance(index, points):
+                    progress.append(index)
+                    if index == 1:
+                        stop.set()
+
+                points = [(1, 2, trackprep.BASE_TIME), (3, 4, trackprep.BASE_TIME)]
+                with patch.object(player, '_location_channel', channel):
+                    run = player._play_async(points, 'phone', 2, stop, lambda _: None, 1,
+                                             wifi_host=host, session_root=root, on_progress=advance)
+                    if case in ('usb', 'twice', 'changed'):
+                        error = player.WifiConnectionError if case == 'changed' else ConnectionTerminatedError
+                        with self.assertRaises(error):
+                            asyncio.run(run)
+                    else:
+                        self.assertTrue(asyncio.run(run))
+                self.assertEqual(progress, [0, 1] if case == 'recover' else [0])
+                if case in ('recover', 'twice'):
+                    second.set.assert_awaited_once_with(3, 4)
+                else:
+                    second.set.assert_not_awaited()
+                if case == 'changed':
+                    self.assertEqual(store.clear_status('phone', root), 'pending')
+                else:
+                    self.assertEqual(store.clear_status('phone', root), 'sent')
+                    (first if case == 'usb' else second).clear.assert_awaited_once()
+
     def test_holding_reasserts_position_without_recounting_samples(self):
         stop = threading.Event()
         channel = AsyncMock()

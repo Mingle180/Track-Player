@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md)　|　Windows 10/11 · Python 3.10+ · [GPL-3.0-or-later](LICENSE)
 
-[![Windows tests](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml/badge.svg?branch=master)](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml)　**[Download 0.12.0 preview (source ZIP)](https://github.com/Mingle180/Track-Player/archive/refs/heads/master.zip)**
+[![Windows tests](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml/badge.svg?branch=master)](https://github.com/Mingle180/Track-Player/actions/workflows/windows.yml)　**[Download 0.12.0 (source ZIP)](https://github.com/Mingle180/Track-Player/archive/refs/tags/v0.12.0.zip)**
 
 ![Track Player showing an Embarcadero GeoJSON track, speed controls and a street map](docs/web-012-map-en.png)
 
